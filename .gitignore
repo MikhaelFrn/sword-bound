@@ -78,7 +78,6 @@ mono_crash.*
 *.apk
 *.aab
 *.unitypackage
-
 *.app
 
 # Crashlytics generated file
@@ -99,9 +98,7 @@ InitTestScene*.unity*
 
 # Visual Scripting auto-generated files
 /[Aa]ssets/Unity.VisualScripting.Generated/VisualScripting.Flow/UnitOptions.db
-
 /[Aa]ssets/Unity.VisualScripting.Generated/VisualScripting.Core/Property Providers
-
 
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
