@@ -1,6 +1,6 @@
-using SwordBound.Enemies;
 using System.Collections.Generic;
 using UnityEngine;
+using SwordBound.Enemies;
 
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(CapsuleCollider))]
@@ -29,10 +29,16 @@ public class ControleurRobot3D : MonoBehaviour, IDegats, IDamageable
     [SerializeField, Range(0f, 1f)] private float degatsEnBlocage = 0.2f;
     [Tooltip("Angle (degrés) devant le joueur dans lequel le bouclier protège.")]
     [SerializeField] private float angleBlocage = 100f;
+    [Tooltip("Délai (s) entre la mort et le rechargement du niveau. 0 = pas de rechargement automatique.")]
+    [SerializeField, Min(0f)] private float delaiRedemarrage = 3f;
     [Tooltip("Laisser vide : cherché automatiquement.")]
     [SerializeField] private CombatJoueur combat;
     [Tooltip("Laisser vide : cherché automatiquement dans les enfants.")]
     [SerializeField] private CameraLook cameraLook;
+
+    [Header("HUD")]
+    [Tooltip("Laisser vide : cherché automatiquement dans la scène.")]
+    [SerializeField] private HUDController hud;
 
     [Header("Ramassage")]
     [SerializeField] private KeyCode toucheRamasser = KeyCode.E;
@@ -64,6 +70,7 @@ public class ControleurRobot3D : MonoBehaviour, IDegats, IDamageable
 
     // Accroupi
     private bool accroupi;
+    private bool accroupiAffiche;
     private float hauteurDebout;
     private float basCapsule;
     private float camYDebout;
@@ -85,7 +92,7 @@ public class ControleurRobot3D : MonoBehaviour, IDegats, IDamageable
     public int PointsDeVieMax => pointsDeVieMax;
     public IReadOnlyList<GameObject> Inventaire => inventaire;
 
-    //IDamageable pour enemyAI
+    // IDamageable : appelé par EnemyAI
     public bool IsDead => estMort;
     public void TakeDamage(int amount) => RecevoirDegats(amount, transform.position);
 
@@ -96,6 +103,7 @@ public class ControleurRobot3D : MonoBehaviour, IDegats, IDamageable
         if (animator == null) animator = GetComponentInChildren<Animator>();
         if (combat == null) combat = GetComponent<CombatJoueur>();
         if (cameraLook == null) cameraLook = GetComponentInChildren<CameraLook>();
+        if (hud == null) hud = FindFirstObjectByType<HUDController>();
 
         hauteurDebout = capsule.height;
         basCapsule = capsule.center.y - capsule.height / 2f;
@@ -110,10 +118,21 @@ public class ControleurRobot3D : MonoBehaviour, IDegats, IDamageable
         pointsDeVie = pointsDeVieMax;
     }
 
+    private void Start()
+    {
+        // Premier affichage du HUD (barre pleine, 0 objet, debout)
+        MettreAJourVieHud();
+        if (hud != null)
+        {
+            hud.SetItemCount(inventaire.Count);
+            hud.SetCrouching(false);
+        }
+    }
+
     private void Update()
     {
-        // Ignore les touches si le joueur est mort
-        if (estMort) return;
+        // Ignore les touches si le joueur est mort ou si le jeu est en pause
+        if (estMort || PauseMenu.IsPaused) return;
 
         entree = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
 
@@ -130,6 +149,13 @@ public class ControleurRobot3D : MonoBehaviour, IDegats, IDamageable
         else if (accroupi && PeutSeLever())
         {
             accroupi = false;
+        }
+
+        // Prévient le HUD seulement quand l'état change
+        if (accroupi != accroupiAffiche)
+        {
+            accroupiAffiche = accroupi;
+            if (hud != null) hud.SetCrouching(accroupi);
         }
 
         sprint = Input.GetKey(KeyCode.LeftShift) && !accroupi;
@@ -192,7 +218,7 @@ public class ControleurRobot3D : MonoBehaviour, IDegats, IDamageable
 
     // ----------------------------------------------------------------- Vie
 
-    /// <summary>Appelé par les ennemis (via IDegats). Le bouclier réduit les coups reçus de face.</summary>
+    /// <summary>Appelé par les ennemis (via IDamageable). Le bouclier réduit les coups reçus de face.</summary>
     public void RecevoirDegats(float degats, Vector3 origine)
     {
         if (estMort) return;
@@ -209,6 +235,7 @@ public class ControleurRobot3D : MonoBehaviour, IDegats, IDamageable
         }
 
         pointsDeVie = Mathf.Max(0, pointsDeVie - Mathf.CeilToInt(degats));
+        MettreAJourVieHud();
 
         if (pointsDeVie <= 0)
         {
@@ -220,6 +247,12 @@ public class ControleurRobot3D : MonoBehaviour, IDegats, IDamageable
     {
         if (estMort) return;
         pointsDeVie = Mathf.Min(pointsDeVieMax, pointsDeVie + quantite);
+        MettreAJourVieHud();
+    }
+
+    private void MettreAJourVieHud()
+    {
+        if (hud != null) hud.SetHealth(pointsDeVie, pointsDeVieMax);
     }
 
     private void Mourir()
@@ -234,7 +267,15 @@ public class ControleurRobot3D : MonoBehaviour, IDegats, IDamageable
         if (combat != null) combat.enabled = false;               // plus d'attaque ni de blocage
         if (cameraLook != null) cameraLook.LookEnabled = false;   // libère aussi le curseur
 
+        PauseMenu.PauseAllowed = false;                           // pas de pause par-dessus la mort
+        if (delaiRedemarrage > 0f) Invoke(nameof(Redemarrer), delaiRedemarrage);
+
         Debug.Log("Le joueur est mort !");
+    }
+
+    private void Redemarrer()
+    {
+        SceneLoader.ReloadCurrent();
     }
 
     // ------------------------------------------------------------ Ramassage
@@ -265,6 +306,7 @@ public class ControleurRobot3D : MonoBehaviour, IDegats, IDamageable
         {
             inventaire.Add(plusProche);
             plusProche.SetActive(false);
+            if (hud != null) hud.SetItemCount(inventaire.Count);
             Debug.Log("Objet ramassé : " + plusProche.name);
         }
     }
