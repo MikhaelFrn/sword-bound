@@ -34,6 +34,9 @@ public class EnemySpawner : MonoBehaviour
     [Header("Placement")]
     [Tooltip("Couches sur lesquelles on cherche le sol (idéalement une couche 'Ground' pour le terrain).")]
     [SerializeField] private LayerMask couchesSol = ~0;
+    [Tooltip("Hauteur au-dessus du point d'où part le rayon qui cherche le sol. 300 = terrain en plein air. " +
+             "Dans un intérieur avec plafonds, mettre 2 : le rayon part juste au-dessus du sol et ne touche pas le plafond.")]
+    [SerializeField, Min(0.5f)] private float hauteurDepartRayon = 300f;
     [Tooltip("Accepte seulement le Terrain (évite d'apparaître sur un rocher ou un toit).")]
     [SerializeField] private bool seulementSurTerrain = true;
     [Tooltip("Pente maximale (1 = plat, 0.75 = environ 40 degrés).")]
@@ -215,8 +218,8 @@ public class EnemySpawner : MonoBehaviour
 
     private bool ProjeterSurSol(Vector3 p, out Vector3 sol)
     {
-        Vector3 depart = new Vector3(p.x, transform.position.y + 300f, p.z);
-        if (Physics.Raycast(depart, Vector3.down, out RaycastHit hit, 700f, couchesSol, QueryTriggerInteraction.Ignore))
+        Vector3 depart = new Vector3(p.x, p.y + hauteurDepartRayon, p.z);
+        if (Physics.Raycast(depart, Vector3.down, out RaycastHit hit, hauteurDepartRayon + 400f, couchesSol, QueryTriggerInteraction.Ignore))
         {
             bool terrainOk = !seulementSurTerrain || hit.collider is TerrainCollider;
             if (terrainOk && hit.normal.y >= penteMinNormaleY)
