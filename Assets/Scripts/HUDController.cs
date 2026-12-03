@@ -21,8 +21,18 @@ public class HUDController : MonoBehaviour
     [Range(0.1f, 1f)]
     [SerializeField] private float crouchScaleY = 0.5f; // 0.5 = cut in half
     [SerializeField] private float crouchLerpSpeed = 15f;
+    [SerializeField] private LevelProgress progression;
+    [SerializeField] private TMP_Text compteurEnnemis;
 
     private float targetScaleY = 1f;
+
+    private void OnEnable()
+    {
+        progression.OnProgressChanged += Maj;
+        Maj(progression.Tues, progression.Total);
+    }
+    private void OnDisable() => progression.OnProgressChanged -= Maj;
+    private void Maj(int tues, int total) => compteurEnnemis.text = total - tues + " restants ";
 
     private void Update()
     {

@@ -1,8 +1,10 @@
+using SwordBound.Enemies;
+using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(CapsuleCollider))]
-public class ControleurRobot3D : MonoBehaviour
+public class ControleurRobot3D : MonoBehaviour, IDegats, IDamageable
 {
     [Header("Déplacement")]
     [SerializeField] private float vitesse = 5f;
@@ -21,25 +23,41 @@ public class ControleurRobot3D : MonoBehaviour
     [Tooltip("Le PlayerCameraRig (enfant du Player).")]
     [SerializeField] private Transform rigCamera;
 
+    [Header("Vie")]
+    [SerializeField] private int pointsDeVieMax = 100;
+    [Tooltip("Part des dégâts gardée quand on bloque de face (0.2 = 80 % de réduction).")]
+    [SerializeField, Range(0f, 1f)] private float degatsEnBlocage = 0.2f;
+    [Tooltip("Angle (degrés) devant le joueur dans lequel le bouclier protège.")]
+    [SerializeField] private float angleBlocage = 100f;
+    [Tooltip("Laisser vide : cherché automatiquement.")]
+    [SerializeField] private CombatJoueur combat;
+    [Tooltip("Laisser vide : cherché automatiquement dans les enfants.")]
+    [SerializeField] private CameraLook cameraLook;
+
+    [Header("Ramassage")]
+    [SerializeField] private KeyCode toucheRamasser = KeyCode.E;
+    [SerializeField] private float porteeRamassage = 1.5f;
+    [SerializeField] private string tagRamassable = "Ramassable";
+
     [Header("Animation")]
     [Tooltip("Laisser vide : cherché automatiquement dans le Player et ses enfants.")]
     [SerializeField] private Animator animator;
     [SerializeField] private float lissageAnimation = 0.1f;
 
-    // Paramètres de l'Animator (hashés une seule fois, plus rapide que des strings)
+    // Paramètres de l'Animator
     private static readonly int AnimMoveX = Animator.StringToHash("MoveX");
     private static readonly int AnimMoveY = Animator.StringToHash("MoveY");
     private static readonly int AnimVitesse = Animator.StringToHash("Vitesse");
     private static readonly int AnimAccroupi = Animator.StringToHash("Accroupi");
     private static readonly int AnimAuSol = Animator.StringToHash("AuSol");
     private static readonly int AnimSaut = Animator.StringToHash("Saut");
+    private static readonly int AnimMort = Animator.StringToHash("Mort");
 
     private Rigidbody corps;
     private CapsuleCollider capsule;
     private Vector3 direction;
     private Vector2 entree;
     private bool sprint;
-    private bool auSol;
     private float tempsDepuisSol = 999f;
     private float tempsDepuisAppui = 999f;
     private bool sautDeclenche;
@@ -52,16 +70,32 @@ public class ControleurRobot3D : MonoBehaviour
     private float camYAccroupi;
     private readonly Collider[] tampon = new Collider[8];
 
-    /// <summary>Vrai quand le joueur est accroupi (utile pour le script de combat).</summary>
+    // Vie
+    private int pointsDeVie;
+    private bool estMort;
+
+    // Inventaire
+    private readonly List<GameObject> inventaire = new List<GameObject>();
+
     public bool EstAccroupi => accroupi;
     public bool EstAuSol => tempsDepuisSol <= 0.2f;
     public bool EstEnSprint => sprint;
+    public bool EstMort => estMort;
+    public int PointsDeVie => pointsDeVie;
+    public int PointsDeVieMax => pointsDeVieMax;
+    public IReadOnlyList<GameObject> Inventaire => inventaire;
+
+    //IDamageable pour enemyAI
+    public bool IsDead => estMort;
+    public void TakeDamage(int amount) => RecevoirDegats(amount, transform.position);
 
     private void Awake()
     {
         corps = GetComponent<Rigidbody>();
         capsule = GetComponent<CapsuleCollider>();
         if (animator == null) animator = GetComponentInChildren<Animator>();
+        if (combat == null) combat = GetComponent<CombatJoueur>();
+        if (cameraLook == null) cameraLook = GetComponentInChildren<CameraLook>();
 
         hauteurDebout = capsule.height;
         basCapsule = capsule.center.y - capsule.height / 2f;
@@ -71,10 +105,16 @@ public class ControleurRobot3D : MonoBehaviour
             camYDebout = rigCamera.localPosition.y;
             camYAccroupi = camYDebout - (hauteurDebout - hauteurAccroupie);
         }
+
+        // Commence avec la vie pleine
+        pointsDeVie = pointsDeVieMax;
     }
 
     private void Update()
     {
+        // Ignore les touches si le joueur est mort
+        if (estMort) return;
+
         entree = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
 
         direction = Vector3.ClampMagnitude(
@@ -99,22 +139,37 @@ public class ControleurRobot3D : MonoBehaviour
             tempsDepuisAppui = 0f;
         }
 
+        // Ramasse un objet avec la touche E
+        if (Input.GetKeyDown(toucheRamasser))
+        {
+            Ramasser();
+        }
+
         MettreAJourHitboxEtCamera();
         MettreAJourAnimator();
     }
 
     private void FixedUpdate()
     {
+        // Arrête le joueur s'il est mort (la gravité continue de s'appliquer)
+        if (estMort)
+        {
+            Vector3 vMort = corps.linearVelocity;
+            corps.linearVelocity = new Vector3(0f, vMort.y, 0f);
+            return;
+        }
+
         float dt = Time.fixedDeltaTime;
 
+        // Détection du sol : petit sphere cast sous les pieds
         Vector3 pieds = transform.position + Vector3.up * (basCapsule + capsule.radius);
         bool toucheSol = Physics.SphereCast(
             pieds, capsule.radius * 0.9f, Vector3.down, out _,
             0.25f, ~0, QueryTriggerInteraction.Ignore);
-        // (ignore notre propre collider : voir la note ci-dessous)
 
         if (toucheSol) tempsDepuisSol = 0f;
         else tempsDepuisSol += dt;
+        tempsDepuisAppui += dt;
 
         float vitesseActuelle = vitesse;
         if (accroupi) vitesseActuelle *= multiplicateurAccroupi;
@@ -135,6 +190,84 @@ public class ControleurRobot3D : MonoBehaviour
         corps.linearVelocity = v;
     }
 
+    // ----------------------------------------------------------------- Vie
+
+    /// <summary>Appelé par les ennemis (via IDegats). Le bouclier réduit les coups reçus de face.</summary>
+    public void RecevoirDegats(float degats, Vector3 origine)
+    {
+        if (estMort) return;
+
+        if (combat != null && combat.EstBloque)
+        {
+            Vector3 versSource = origine - transform.position;
+            versSource.y = 0f;
+            if (versSource.sqrMagnitude < 0.0001f ||
+                Vector3.Angle(transform.forward, versSource) <= angleBlocage * 0.5f)
+            {
+                degats *= degatsEnBlocage;
+            }
+        }
+
+        pointsDeVie = Mathf.Max(0, pointsDeVie - Mathf.CeilToInt(degats));
+
+        if (pointsDeVie <= 0)
+        {
+            Mourir();
+        }
+    }
+
+    public void Soigner(int quantite)
+    {
+        if (estMort) return;
+        pointsDeVie = Mathf.Min(pointsDeVieMax, pointsDeVie + quantite);
+    }
+
+    private void Mourir()
+    {
+        // Bloque les contrôles
+        estMort = true;
+        direction = Vector3.zero;
+        entree = Vector2.zero;
+        sprint = false;
+
+        if (animator != null) animator.SetTrigger(AnimMort);
+        if (combat != null) combat.enabled = false;               // plus d'attaque ni de blocage
+        if (cameraLook != null) cameraLook.LookEnabled = false;   // libère aussi le curseur
+
+        Debug.Log("Le joueur est mort !");
+    }
+
+    // ------------------------------------------------------------ Ramassage
+
+    private void Ramasser()
+    {
+        // Centre du corps du joueur
+        Vector3 centre = transform.TransformPoint(capsule.center);
+        Collider[] proches = Physics.OverlapSphere(centre, porteeRamassage);
+
+        GameObject plusProche = null;
+        float distanceMin = float.MaxValue;
+
+        // Cherche l'objet ramassable le plus proche
+        foreach (Collider c in proches)
+        {
+            if (!c.CompareTag(tagRamassable)) continue;
+
+            float distance = Vector3.Distance(centre, c.transform.position);
+            if (distance < distanceMin)
+            {
+                distanceMin = distance;
+                plusProche = c.gameObject;
+            }
+        }
+
+        if (plusProche != null)
+        {
+            inventaire.Add(plusProche);
+            plusProche.SetActive(false);
+            Debug.Log("Objet ramassé : " + plusProche.name);
+        }
+    }
 
     // ------------------------------------------------------------ Animation
 
@@ -144,13 +277,10 @@ public class ControleurRobot3D : MonoBehaviour
 
         // 1 = marche, 2 = course. Le blend tree interpole entre les deux.
         float echelle = sprint ? 2f : 1f;
-        float moveX = entree.x * echelle;
-        float moveY = entree.y * echelle;
+        animator.SetFloat(AnimMoveX, entree.x * echelle, lissageAnimation, Time.deltaTime);
+        animator.SetFloat(AnimMoveY, entree.y * echelle, lissageAnimation, Time.deltaTime);
 
-        animator.SetFloat(AnimMoveX, moveX, lissageAnimation, Time.deltaTime);
-        animator.SetFloat(AnimMoveY, moveY, lissageAnimation, Time.deltaTime);
-
-        // Pour le blend tree accroupi (1D) : 0 = immobile, 1 = en mouvement
+        // Blend tree accroupi (1D) : 0 = immobile, 1 = en mouvement
         animator.SetFloat(AnimVitesse, entree.magnitude > 0.01f ? 1f : 0f, lissageAnimation, Time.deltaTime);
 
         animator.SetBool(AnimAccroupi, accroupi);

@@ -14,6 +14,8 @@ public class GameManager : MonoBehaviour
     // Tag des ennemis de la scène
     [SerializeField] private string tagEnnemi = "Ennemi";
 
+    [SerializeField] private AudioClip musiqueNiveau;
+
     // Points de vie actuels
     public int PointsDeVie { get; private set; }
 
@@ -48,6 +50,8 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        AudioManager.Instance.PlayMusic(musiqueNiveau);
+
         // Compte les ennemis au début de la partie
         EnnemisRestants = GameObject.FindGameObjectsWithTag(tagEnnemi).Length;
         Debug.Log("Ennemis : " + EnnemisRestants);
