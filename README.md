@@ -131,6 +131,4 @@ Le code est écrit en C#, avec des commentaires en français.
 - **Animations** : Mixamo (pack *Pro Sword and Shield*).
 - **Effets visuels** : Hovl Studio.
 
-Le détail des licences est à tenir à jour dans [`CREDITS.md`](CREDITS.md).
-
 > Les assets provenant de l'Asset Store et de Mixamo restent la propriété de leurs auteurs et ne peuvent pas être redistribués en dehors du projet.
