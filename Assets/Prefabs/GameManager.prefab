@@ -48,3 +48,5 @@ MonoBehaviour:
   pointsDeVieMax: 100
   tagEnnemi: Ennemi
   musiqueNiveau: {fileID: 0}
+  prefabAudioManager: {fileID: 2230988620341864518, guid: aeee3781eb5c2c44eb3c33215ca57b08, type: 3}
+  progression: {fileID: 0}

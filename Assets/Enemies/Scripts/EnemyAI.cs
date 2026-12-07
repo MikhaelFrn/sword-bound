@@ -74,6 +74,13 @@ namespace SwordBound.Enemies
         [Tooltip("Temps minimum (s) entre deux coups.")]
         [SerializeField, Min(0.1f)] private float attackCooldown = 1.5f;
 
+        [Header("Changement d'étage (optionnel)")]
+        [Tooltip("Points de passage d'un escalier, dans l'ordre du HAUT vers le BAS. Quand la cible (ou le point de retour) " +
+                 "est à un autre étage, l'ennemi suit ces points au lieu d'aller tout droit contre la rambarde. Vide = tout droit.")]
+        [SerializeField] private Transform[] stairPath = Array.Empty<Transform>();
+        [Tooltip("Écart de hauteur (m) à partir duquel la destination est considérée à un autre étage.")]
+        [SerializeField, Min(0.5f)] private float floorHeightThreshold = 1.5f;
+
         private readonly RaycastHit[] hits = new RaycastHit[RaycastBufferSize];
 
         private Rigidbody body;
@@ -98,6 +105,7 @@ namespace SwordBound.Enemies
         private Vector3 moveDirection;
         private float moveSpeed;
         private Vector3 lookDirection;
+        private int stairIndex = -1;
 
         /// <summary>État courant.</summary>
         public EnemyState State => state;
@@ -301,14 +309,17 @@ namespace SwordBound.Enemies
                 return;
             }
 
-            if (distance <= attackRange)
+            Vector3 destination = ViaStairs(target.position);
+            bool otherFloor = destination != target.position;
+
+            if (!otherFloor && distance <= attackRange)
             {
                 SetState(EnemyState.Attack);
                 UpdateAttack();
                 return;
             }
 
-            MoveTowards(target.position, runSpeed, stopDistance: 0f);
+            MoveTowards(destination, runSpeed, stopDistance: 0f);
         }
 
         private void UpdateAttack()
@@ -362,7 +373,8 @@ namespace SwordBound.Enemies
                 return;
             }
 
-            if (MoveTowards(returnPoint, walkSpeed))
+            Vector3 destination = ViaStairs(returnPoint);
+            if (MoveTowards(destination, walkSpeed) && destination == returnPoint)
             {
                 StopHorizontal();
                 waiting = false;
@@ -647,6 +659,58 @@ namespace SwordBound.Enemies
             {
                 if (patrolPoints[i] == null) continue;
                 float d = FlatDistance(transform.position, patrolPoints[i].position);
+                if (d < bestDistance)
+                {
+                    bestDistance = d;
+                    best = i;
+                }
+            }
+            return best;
+        }
+
+        /// <summary>
+        /// Destination à viser maintenant : la destination elle-même si elle est au même étage, sinon le prochain
+        /// point de l'escalier (stairPath), en descendant ou en montant selon l'étage visé.
+        /// </summary>
+        private Vector3 ViaStairs(Vector3 destination)
+        {
+            int count = stairPath != null ? stairPath.Length : 0;
+            if (count == 0 || Mathf.Abs(destination.y - transform.position.y) < floorHeightThreshold)
+            {
+                stairIndex = -1;
+                return destination;
+            }
+
+            int step = destination.y < transform.position.y ? 1 : -1; // les points vont du haut vers le bas
+            if (stairIndex < 0 || stairIndex >= count)
+            {
+                stairIndex = NearestStairIndex();
+            }
+
+            // Point atteint (à plat et à peu près à la même hauteur) : on passe au suivant.
+            while (stairIndex >= 0 && stairIndex < count && stairPath[stairIndex] != null &&
+                   FlatDistance(transform.position, stairPath[stairIndex].position) <= pointReachedDistance + 0.3f &&
+                   Mathf.Abs(transform.position.y - stairPath[stairIndex].position.y) < 1f)
+            {
+                stairIndex += step;
+            }
+
+            if (stairIndex < 0 || stairIndex >= count || stairPath[stairIndex] == null)
+            {
+                stairIndex = -1;
+                return destination; // bout de l'escalier : on va tout droit
+            }
+            return stairPath[stairIndex].position;
+        }
+
+        private int NearestStairIndex()
+        {
+            int best = -1;
+            float bestDistance = float.PositiveInfinity;
+            for (int i = 0; i < stairPath.Length; i++)
+            {
+                if (stairPath[i] == null) continue;
+                float d = (stairPath[i].position - transform.position).sqrMagnitude;
                 if (d < bestDistance)
                 {
                     bestDistance = d;

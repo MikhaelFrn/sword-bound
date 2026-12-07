@@ -1,4 +1,5 @@
 using UnityEngine;
+using SwordBound.Enemies;
 
 public class GameManager : MonoBehaviour
 {
@@ -16,11 +17,22 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private AudioClip musiqueNiveau;
 
+    [Tooltip("Créé si aucun AudioManager n'existe (niveau lancé directement, sans passer par le menu).")]
+    [SerializeField] private AudioManager prefabAudioManager;
+
+    [Tooltip("Laisser vide : cherché automatiquement. Source du nombre d'ennemis restants (ennemis créés par le spawner).")]
+    [SerializeField] private LevelProgress progression;
+
+    // Ennemis restants comptés par tag (utilisé seulement s'il n'y a pas de LevelProgress)
+    private int ennemisRestantsTag;
+
     // Points de vie actuels
     public int PointsDeVie { get; private set; }
 
-    // Nombre d'ennemis encore en vie
-    public int EnnemisRestants { get; private set; }
+    // Nombre d'ennemis encore en vie (même valeur que le compteur « restants » du HUD)
+    public int EnnemisRestants => progression != null
+        ? Mathf.Max(progression.Total - progression.Tues, 0)
+        : ennemisRestantsTag;
 
     // Nombre d'ennemis éliminés
     public int EnnemisElimines { get; private set; }
@@ -46,14 +58,29 @@ public class GameManager : MonoBehaviour
 
         // Commence avec la vie pleine
         PointsDeVie = pointsDeVieMax;
+
+        if (progression == null) progression = FindFirstObjectByType<LevelProgress>();
     }
+
+    // Compte chaque ennemi tué (boss compris) pour le compteur « Kills »
+    private void OnEnable() => EnemyHealth.AnyEnemyDied += QuandEnnemiMeurt;
+    private void OnDisable() => EnemyHealth.AnyEnemyDied -= QuandEnnemiMeurt;
+    private void QuandEnnemiMeurt(EnemyHealth ennemi) => EnnemiElimine();
 
     private void Start()
     {
-        AudioManager.Instance.PlayMusic(musiqueNiveau);
+        // Niveau lancé directement : l'AudioManager du menu n'existe pas encore
+        if (AudioManager.Instance == null && prefabAudioManager != null)
+        {
+            Instantiate(prefabAudioManager);
+        }
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayMusic(musiqueNiveau);
+        }
 
         // Compte les ennemis au début de la partie
-        EnnemisRestants = GameObject.FindGameObjectsWithTag(tagEnnemi).Length;
+        ennemisRestantsTag = GameObject.FindGameObjectsWithTag(tagEnnemi).Length;
         Debug.Log("Ennemis : " + EnnemisRestants);
 
         // Affiche les valeurs de départ dans le HUD
@@ -116,7 +143,7 @@ public class GameManager : MonoBehaviour
     // Appelée quand un ennemi est éliminé
     public void EnnemiElimine()
     {
-        EnnemisRestants = Mathf.Max(EnnemisRestants - 1, 0);
+        ennemisRestantsTag = Mathf.Max(ennemisRestantsTag - 1, 0);
         EnnemisElimines++;
         Debug.Log("Ennemis restants : " + EnnemisRestants);
 

@@ -16,6 +16,10 @@ public class ControleurRobot3D : MonoBehaviour, IDegats, IDamageable
     [SerializeField] private float tempsCoyote = 0.12f;
     [SerializeField] private float tamponSaut = 0.15f;
 
+    [Header("Marches")]
+    [Tooltip("Hauteur maximale (m) d'une marche ou d'un rebord franchi en marchant, sans sauter.")]
+    [SerializeField, Range(0f, 0.5f)] private float hauteurMarche = 0.35f;
+
     [Header("Accroupi")]
     [SerializeField] private KeyCode toucheAccroupi = KeyCode.LeftControl;
     [SerializeField] private float hauteurAccroupie = 1.0f;
@@ -76,6 +80,7 @@ public class ControleurRobot3D : MonoBehaviour, IDegats, IDamageable
     private float camYDebout;
     private float camYAccroupi;
     private readonly Collider[] tampon = new Collider[8];
+    private readonly RaycastHit[] rayons = new RaycastHit[8];
 
     // Vie
     private int pointsDeVie;
@@ -216,7 +221,60 @@ public class ControleurRobot3D : MonoBehaviour, IDegats, IDamageable
             sautDeclenche = true; // lu dans Update pour déclencher l'animation
         }
 
+        // Monte les petites marches (escaliers, rebords) au lieu de buter dessus
+        if (toucheSol && v.y <= 0.01f) MonterMarche(new Vector3(v.x, 0f, v.z) * dt);
+
         corps.linearVelocity = v;
+    }
+
+    // ------------------------------------------------------------- Marches
+
+    /// <summary>
+    /// Si un rebord bas (au plus hauteurMarche) bloque les pieds et que l'espace au-dessus est libre,
+    /// soulève le joueur sur la marche. Les pentes (normale proche de la verticale) ne sont pas des marches.
+    /// </summary>
+    private void MonterMarche(Vector3 deplacement)
+    {
+        if (hauteurMarche <= 0f || deplacement.sqrMagnitude < 0.000001f) return;
+
+        Vector3 dir = deplacement.normalized;
+        float piedsY = transform.position.y + basCapsule;
+        float portee = capsule.radius + 0.1f + deplacement.magnitude;
+
+        // 1. Un obstacle raide devant les pieds ?
+        Vector3 bas = new Vector3(transform.position.x, piedsY + 0.03f, transform.position.z);
+        if (!Rayon(bas, dir, portee, out RaycastHit mur) || mur.normal.y > 0.7f) return;
+
+        // 2. Libre à hauteur de marche ?
+        Vector3 haut = new Vector3(bas.x, piedsY + hauteurMarche + 0.02f, bas.z);
+        if (Rayon(haut, dir, portee, out _)) return;
+
+        // 3. Dessus de la marche, juste après le rebord
+        Vector3 dessus = haut + dir * (mur.distance + 0.05f);
+        if (!Rayon(dessus, Vector3.down, hauteurMarche + 0.02f, out RaycastHit sol) || sol.normal.y < 0.7f) return;
+
+        float montee = sol.point.y - piedsY;
+        if (montee <= 0.01f || montee > hauteurMarche) return;
+
+        corps.position += Vector3.up * (montee + 0.005f);
+    }
+
+    /// <summary>Raycast qui ignore le joueur lui-même (et ses armes) et les triggers.</summary>
+    private bool Rayon(Vector3 origine, Vector3 direction, float distance, out RaycastHit plusProche)
+    {
+        plusProche = default;
+        int n = Physics.RaycastNonAlloc(origine, direction, rayons, distance, ~0, QueryTriggerInteraction.Ignore);
+        bool trouve = false;
+        for (int i = 0; i < n; i++)
+        {
+            if (rayons[i].collider.transform.IsChildOf(transform)) continue;
+            if (!trouve || rayons[i].distance < plusProche.distance)
+            {
+                plusProche = rayons[i];
+                trouve = true;
+            }
+        }
+        return trouve;
     }
 
     // ----------------------------------------------------------------- Vie

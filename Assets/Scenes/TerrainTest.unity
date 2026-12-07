@@ -94,7 +94,7 @@ LightmapSettings:
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
   m_LightingDataAsset: {fileID: 112000000, guid: 8dbc118daed1f424b9e51092076578c0, type: 2}
-  m_LightingSettings: {fileID: 0}
+  m_LightingSettings: {fileID: 1831141622}
 --- !u!196 &4
 NavMeshSettings:
   serializedVersion: 2
@@ -2486,17 +2486,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 20d7935fdea21aa47a2236ee83edefbc, type: 3}
---- !u!114 &850679542 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2853612260533237796, guid: 9027e3af90a55e942a6a0358608edeb5, type: 3}
-  m_PrefabInstance: {fileID: 2131017101}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!4 &851244101 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8538857876884080636, guid: 08de285c5bbda8e40a1cae1ba1f4ca9c, type: 3}
@@ -2977,7 +2966,7 @@ PrefabInstance:
     - target: {fileID: 8247096470320072261, guid: c097363706934d94bbb617be7f179dad, type: 3}
       propertyPath: hud
       value: 
-      objectReference: {fileID: 2131017103}
+      objectReference: {fileID: 2131017102}
     - target: {fileID: 8247096470320072261, guid: c097363706934d94bbb617be7f179dad, type: 3}
       propertyPath: musiqueNiveau
       value: 
@@ -3421,11 +3410,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 20d7935fdea21aa47a2236ee83edefbc, type: 3}
---- !u!224 &1189998671 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 2251108533834136622, guid: 9027e3af90a55e942a6a0358608edeb5, type: 3}
-  m_PrefabInstance: {fileID: 2131017101}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1214761452
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4578,6 +4562,67 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 08de285c5bbda8e40a1cae1ba1f4ca9c, type: 3}
+--- !u!850595691 &1831141622
+LightingSettings:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Settings.lighting
+  serializedVersion: 9
+  m_EnableBakedLightmaps: 0
+  m_EnableRealtimeLightmaps: 0
+  m_RealtimeEnvironmentLighting: 1
+  m_BounceScale: 1
+  m_AlbedoBoost: 1
+  m_IndirectOutputScale: 1
+  m_UsingShadowmask: 1
+  m_BakeBackend: 1
+  m_LightmapMaxSize: 1024
+  m_LightmapSizeFixed: 0
+  m_UseMipmapLimits: 1
+  m_BakeResolution: 40
+  m_Padding: 2
+  m_LightmapCompression: 3
+  m_AO: 0
+  m_AOMaxDistance: 1
+  m_CompAOExponent: 1
+  m_CompAOExponentDirect: 0
+  m_ExtractAO: 0
+  m_MixedBakeMode: 2
+  m_LightmapsBakeMode: 1
+  m_FilterMode: 1
+  m_LightmapParameters: {fileID: 15204, guid: 0000000000000000f000000000000000, type: 0}
+  m_ExportTrainingData: 0
+  m_EnableWorkerProcessBaking: 1
+  m_TrainingDataDestination: TrainingData
+  m_RealtimeResolution: 2
+  m_ForceWhiteAlbedo: 0
+  m_ForceUpdates: 0
+  m_PVRCulling: 1
+  m_PVRSampling: 1
+  m_PVRDirectSampleCount: 32
+  m_PVRSampleCount: 512
+  m_PVREnvironmentSampleCount: 256
+  m_PVREnvironmentReferencePointCount: 2048
+  m_LightProbeSampleCountMultiplier: 4
+  m_PVRBounces: 2
+  m_PVRMinBounces: 2
+  m_PVREnvironmentImportanceSampling: 1
+  m_PVRFilteringMode: 1
+  m_PVRDenoiserTypeDirect: 1
+  m_PVRDenoiserTypeIndirect: 1
+  m_PVRDenoiserTypeAO: 1
+  m_PVRFilterTypeDirect: 0
+  m_PVRFilterTypeIndirect: 0
+  m_PVRFilterTypeAO: 0
+  m_PVRFilteringGaussRadiusDirect: 1
+  m_PVRFilteringGaussRadiusIndirect: 1
+  m_PVRFilteringGaussRadiusAO: 1
+  m_PVRFilteringAtrousPositionSigmaDirect: 0.5
+  m_PVRFilteringAtrousPositionSigmaIndirect: 2
+  m_PVRFilteringAtrousPositionSigmaAO: 1
+  m_RespectSceneVisibilityWhenBakingGI: 0
 --- !u!4 &1835163937 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 167086637822059578, guid: 20d7935fdea21aa47a2236ee83edefbc, type: 3}
@@ -4723,17 +4768,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 08de285c5bbda8e40a1cae1ba1f4ca9c, type: 3}
---- !u!114 &1872411705 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5912995264980240449, guid: 9027e3af90a55e942a6a0358608edeb5, type: 3}
-  m_PrefabInstance: {fileID: 2131017101}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1001 &1904330428
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5040,6 +5074,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: HudObject
       objectReference: {fileID: 0}
+    - target: {fileID: 2208663058195143327, guid: 9027e3af90a55e942a6a0358608edeb5, type: 3}
+      propertyPath: progression
+      value: 
+      objectReference: {fileID: 1737578468}
+    - target: {fileID: 2208663058195143327, guid: 9027e3af90a55e942a6a0358608edeb5, type: 3}
+      propertyPath: compteurEnnemis
+      value: 
+      objectReference: {fileID: 448183423}
     - target: {fileID: 4976865043809214865, guid: 9027e3af90a55e942a6a0358608edeb5, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -5126,37 +5168,19 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 848233997960705523, guid: 9027e3af90a55e942a6a0358608edeb5, type: 3}
       insertIndex: 2
       addedObject: {fileID: 448183425}
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 557804706166981824, guid: 9027e3af90a55e942a6a0358608edeb5, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2131017103}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9027e3af90a55e942a6a0358608edeb5, type: 3}
---- !u!1 &2131017102 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 557804706166981824, guid: 9027e3af90a55e942a6a0358608edeb5, type: 3}
+--- !u!114 &2131017102 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2208663058195143327, guid: 9027e3af90a55e942a6a0358608edeb5, type: 3}
   m_PrefabInstance: {fileID: 2131017101}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2131017103
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2131017102}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 63f814f59cce1de4f9a0f5c6982b9b31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HUDController
-  healthFill: {fileID: 0}
-  healthText: {fileID: 0}
-  killCountText: {fileID: 850679542}
-  itemCountText: {fileID: 1872411705}
-  crouchIndicator: {fileID: 1189998671}
-  crouchScaleY: 0.5
-  crouchLerpSpeed: 15
-  progression: {fileID: 1737578468}
-  compteurEnnemis: {fileID: 448183423}
 --- !u!1001 &2134998442
 PrefabInstance:
   m_ObjectHideFlags: 0
