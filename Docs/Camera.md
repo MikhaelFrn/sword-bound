@@ -2,27 +2,34 @@
 
 ## À quoi ça sert
 
-Le prefab `PlayerCameraRig` fournit une caméra à la première personne prête à l'emploi : rotation à la souris, limite de l'angle vertical, verrouillage du curseur, pause, et deux effets subtils (FOV de sprint et balancement de marche).
+La caméra du jeu est l'objet `PlayerCameraRig` du prefab joueur `Assets/Prefabs/Player 1.prefab`. Elle fournit une caméra à la première personne : rotation à la souris, limite de l'angle vertical, verrouillage du curseur, pause, et deux effets subtils (FOV de sprint et balancement de marche).
 
-Elle est **indépendante** : elle ne référence aucun script du joueur ni aucun autre système du jeu. On la glisse comme enfant du Player et elle fonctionne.
+Les scripts de caméra sont **indépendants** : ils ne référencent aucun script du joueur ni aucun autre système du jeu. Le prefab autonome `Assets/Prefabs/Camera/PlayerCameraRig.prefab` existe encore, mais le jeu ne l'utilise pas : le joueur a son propre rig.
 
 | Fichier | Rôle |
 |---|---|
-| `Assets/Prefabs/Camera/PlayerCameraRig.prefab` | Le prefab à utiliser |
-| `Assets/Scripts/Camera/CameraLook.cs` | Souris, rotation, curseur, garde-fou caméras (sur la racine du prefab) |
-| `Assets/Scripts/Camera/CameraEffects.cs` | FOV de sprint et head bob (sur l'objet `Camera`) |
-| `Assets/Scripts/Camera/Editor/CameraRigBuilder.cs` | Régénère le prefab et la scène de test |
-| `Assets/Sandbox/CameraSandbox/CameraSandbox.unity` | Scène de test avec un faux joueur (`DummyPlayer`) |
+| `Assets/Prefabs/Player 1.prefab` | Le joueur, qui contient le rig de caméra utilisé en jeu |
+| `Assets/Scripts/Camera/CameraLook.cs` | Souris, rotation, curseur, garde-fou caméras (sur `PlayerCameraRig`) |
+| `Assets/Scripts/Camera/CameraEffects.cs` | FOV de sprint et head bob (sur `PlayerCamera`) |
 
-Hiérarchie du prefab :
+Hiérarchie dans `Player 1` :
 
 ```
-PlayerCameraRig        position locale (0, 1.6, 0), composant CameraLook
-└─ Camera              tag MainCamera, Camera, AudioListener, données URP, CameraEffects
-   └─ HandsAnchor      objet vide pour attacher les bras ou l'épée
+Player 1                    ControleurRobot3D (champ rigCamera = PlayerCameraRig)
+└─ PlayerCameraRig          position locale (0, 1.7, 0.5), composant CameraLook
+   └─ PlayerCamera          tag MainCamera, Camera (FOV 60, near 0,05), AudioListener, données URP, CameraEffects
 ```
 
-## Intégration en 4 étapes
+### Changements de la branche `fix/final`
+
+- `CameraEffects` est maintenant sur `PlayerCamera`, la vraie caméra du joueur (avant, il n'était sur aucune caméra utilisée en jeu) : FOV de sprint et léger balancement de marche actifs.
+- `PlayerCamera` porte le tag `MainCamera`, donc `Camera.main` renvoie la caméra du joueur (les étincelles d'impact des ennemis s'en servent).
+- Le champ `rigCamera` de `ControleurRobot3D` est rempli avec `PlayerCameraRig` : la caméra descend quand le joueur s'accroupit.
+- Une seule caméra taguée `MainCamera` par niveau : l'ancienne `Main Camera` de `TerrainTest` et la caméra du joueur de démo `Scene Utils/Player` de `InTheTowerLevel` (pack BrokenVector) sont désactivées dans les scènes.
+
+## Intégration (pour un nouveau joueur)
+
+Le joueur du jeu est déjà configuré. Pour réutiliser le prefab autonome sur un autre personnage :
 
 1. **Glisser le prefab** `PlayerCameraRig` comme **enfant** du GameObject Player (dans la Hiérarchie, pas dans la scène à la racine).
 2. **Régler la position locale Y** de `PlayerCameraRig` selon le pivot du Player :
@@ -32,7 +39,7 @@ PlayerCameraRig        position locale (0, 1.6, 0), composant CameraLook
 3. **Vérifier le tag `MainCamera`** sur l'objet `Camera` du prefab (déjà réglé). Les autres caméras taguées `MainCamera` seront désactivées automatiquement.
 4. **Appuyer sur Play.** Le curseur se verrouille, la souris fait tourner la caméra.
 
-Aucune modification de `SampleScene` n'est nécessaire : la caméra par défaut de la scène et son AudioListener sont désactivés au démarrage (un seul avertissement dans la Console les liste).
+Si une autre caméra taguée `MainCamera` reste active dans la scène, elle et son AudioListener sont désactivés au démarrage (un seul avertissement dans la Console les liste).
 
 ## Le contrat avec le PlayerController
 
@@ -117,7 +124,7 @@ La souris est lue **directement** avec le nouvel Input System (`Mouse.current.de
 | `bobCyclesPerMeter` | 0,4 | Fréquence selon la distance parcourue |
 | `bobBlendTime` | 0,12 s | Durée du démarrage et du retour à zéro |
 
-Les effets ne font rien quand `Time.timeScale` vaut 0. Le FOV de base est lu sur la caméra au démarrage (70 dans le prefab).
+Les effets ne font rien quand `Time.timeScale` vaut 0. Le FOV de base est lu sur la caméra au démarrage (60 sur `PlayerCamera`, donc 68 en sprint ; 70 dans le prefab autonome). Le sprint du joueur dépasse le seuil de 5,5 m/s ; la marche (5 m/s) ne le déclenche pas.
 
 ## Limites connues
 
@@ -127,7 +134,6 @@ Les effets ne font rien quand `Time.timeScale` vaut 0. Le FOV de base est lu sur
 - Si une manette est ajoutée plus tard, il faudra lire un autre périphérique : seule la souris est gérée.
 - Dans l'éditeur, **Échap** libère le curseur : un clic gauche dans la fenêtre Game le reverrouille.
 - Un Player qui a un collider de rayon inférieur à 0,3 peut laisser voir l'intérieur des murs.
-- Le prefab se régénère avec `Tools > Camera > Rebuild Camera Rig And Sandbox` : les modifications faites à la main dans le prefab seraient alors écrasées. Modifiez le builder ou travaillez sur des variantes (Prefab Variant).
 
 ## Texte prêt à coller dans le README
 

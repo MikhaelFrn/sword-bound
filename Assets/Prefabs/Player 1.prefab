@@ -6886,15 +6886,18 @@ MonoBehaviour:
   hauteurSaut: 1.2
   tempsCoyote: 0.12
   tamponSaut: 0.15
+  hauteurMarche: 0.35
   toucheAccroupi: 306
   hauteurAccroupie: 1
   vitesseTransition: 10
-  rigCamera: {fileID: 0}
+  rigCamera: {fileID: 1864192132832397796}
   pointsDeVieMax: 100
   degatsEnBlocage: 0.2
   angleBlocage: 100
+  delaiRedemarrage: 3
   combat: {fileID: 0}
   cameraLook: {fileID: 0}
+  hud: {fileID: 0}
   toucheRamasser: 101
   porteeRamassage: 1.5
   tagRamassable: Ramassable
@@ -8777,9 +8780,10 @@ GameObject:
   - component: {fileID: 524731189238194547}
   - component: {fileID: 654378813956724892}
   - component: {fileID: 3792531393261350699}
+  - component: {fileID: 1689463858247287686}
   m_Layer: 0
   m_Name: PlayerCamera
-  m_TagString: Untagged
+  m_TagString: MainCamera
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8902,6 +8906,28 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &1689463858247287686
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5837749547249675045}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35e205ef48140ae4a84f474927d50487, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraEffects
+  enableSprintFov: 1
+  sprintSpeedThreshold: 5.5
+  sprintFovIncrease: 8
+  fovSmoothTime: 0.15
+  enableHeadBob: 1
+  bobMinSpeed: 0.5
+  bobVerticalAmplitude: 0.03
+  bobHorizontalAmplitude: 0.015
+  bobCyclesPerMeter: 0.4
+  bobBlendTime: 0.12
 --- !u!1 &5854068802654060068
 GameObject:
   m_ObjectHideFlags: 0

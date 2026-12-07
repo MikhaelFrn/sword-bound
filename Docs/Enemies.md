@@ -130,7 +130,7 @@ API : `TakeDamage`, `SetMaxHealth`, `ScaleMaxHealth`, `CurrentHealth`, `MaxHealt
 | Prefab | Source (pack Hovl Studio, non modifié) | Réglage |
 |---|---|---|
 | `Fx_EnemyHit` | Sparks / **Sparks explode red** | Étincelles rouges, plus grosses et plus courtes |
-| `Fx_EnemyDeath` | Smoke effects / **Smoke puff** | Fumée sombre, échelle 0,3 |
+| `Fx_EnemyDeath` | Smoke effects / **Smoke puff** | Fumée sombre, échelle 0,3, taille de départ 1, taille max à l'écran 0,2 |
 | `Fx_BossHit` / `Fx_BossDeath` | Variantes des deux précédents | 1,7 fois plus grands |
 
 - Ce sont des **variantes de prefab** : les originaux du pack ne sont pas touchés.
@@ -138,17 +138,16 @@ API : `TakeDamage`, `SetMaxHealth`, `ScaleMaxHealth`, `CurrentHealth`, `MaxHealt
 - Les matériaux du pack utilisent un shader du pipeline Built-in, qui serait **rose en URP**. Les variantes utilisent donc `Effects/Materials/Fx_Spark_URP` et `Fx_Smoke_URP` (shader URP « Particles/Unlit », mêmes textures).
 - Les effets sont créés à la position de l'ennemi, jamais en enfant : ils survivent à sa destruction.
 
-## Scène de test
+### Changements de la branche `fix/final`
 
-`Assets/Sandbox/EnemySandbox/EnemySandbox.unity` : un ennemi qui patrouille sur 4 points, un Boss, un mur qui cache un « DummyPlayer » (capsule bleue taguée Player).
-
-Touches : `1` dégâts, `2` attaque, `3` tuer, `R` réapparition, flèches = forcer la vitesse, `V` rendre la vitesse à l'IA, `I`/`J`/`K`/`L` déplacer le DummyPlayer, `H` le soigner. Les coups reçus par le DummyPlayer s'affichent dans la Console.
-
-Les tests automatiques (PlayMode) sont dans `Assets/Sandbox/EnemySandbox/Tests` (Window > General > Test Runner).
+- **Impact visible en vue première personne** : l'étincelle était créée au centre du corps de l'ennemi, donc cachée par son modèle. Elle est maintenant avancée vers la caméra du joueur (`Camera.main`) de `hitEffectOffset` (0,6 m par défaut, au plus la moitié de la distance).
+- **Fumée de mort réduite** : la taille max des particules à l'écran était de 32 (une particule pouvait couvrir tout l'écran de près). Elle est maintenant de 0,2 (20 % de l'écran), avec une taille de départ de 1 au lieu de 2. `Fx_BossDeath` en hérite.
+- **Boss** : `Boss_Material` copiait la texture du personnage dans l'émission avec une teinte rouge, sur une couleur de base très sombre ; dans l'éclairage chaud du niveau 2, le boss paraissait rouge uni. L'émission est retirée et la couleur de base éclaircie (0,62 / 0,55 / 0,60) : la texture redevient visible, l'armure reste sombre avec des reflets dorés.
+- **Escaliers** : `EnemyAI.stairPath` (optionnel) est une liste de points qui mènent d'un étage à l'autre. Si le joueur est à plus de `floorHeightThreshold` (1,5 m) de hauteur de différence, l'ennemi suit ces points au lieu d'aller en ligne droite (et n'attaque pas tant qu'il n'est pas au même étage). Au niveau 2, le boss utilise `CheminBossEscalierSud` (Point1 à Point4).
 
 ## Limites connues
 
-- **Pas de NavMesh** : l'ennemi va en ligne droite. Derrière un mur, il avance contre le mur, perd le joueur au bout de 3 s, puis revient à sa patrouille. Les points de patrouille doivent être reliés par des lignes droites sans obstacle.
+- **Pas de NavMesh** : l'ennemi va en ligne droite (sauf le long de `stairPath` pour changer d'étage). Derrière un mur, il avance contre le mur, perd le joueur au bout de 3 s, puis revient à sa patrouille. Les points de patrouille doivent être reliés par des lignes droites sans obstacle.
 - Pas d'évitement entre ennemis (ils peuvent se pousser).
 - L'Animator est en « Cull Update Transforms » : un ennemi hors champ ne bouge pas ses os (l'IA continue de fonctionner).
 - Les dégâts du coup sont décidés par distance (pas par collision de l'épée).

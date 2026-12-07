@@ -21,6 +21,9 @@ namespace SwordBound.Enemies
         [SerializeField] private GameObject hitEffectPrefab;
         [Tooltip("Effet joué une seule fois à la mort. Vide = aucun effet.")]
         [SerializeField] private GameObject deathEffectPrefab;
+        [Tooltip("Distance (m) dont l'impact est avancé vers la caméra du joueur.")]
+        [SerializeField, Min(0f)] private float hitEffectOffset = 0.6f;
+
         [Tooltip("Hauteur (m) au-dessus des pieds où les effets apparaissent.")]
         [SerializeField, Min(0f)] private float effectHeight = 1.2f;
 
@@ -89,7 +92,7 @@ namespace SwordBound.Enemies
                 return;
             }
 
-            SpawnEffect(hitEffectPrefab);
+            SpawnEffect(hitEffectPrefab, true);
             if (enemyAnimation != null)
             {
                 enemyAnimation.PlayHit();
@@ -172,14 +175,23 @@ namespace SwordBound.Enemies
         }
 
         // Jamais en enfant de l'ennemi : il est détruit après sa mort, l'effet doit lui survivre.
-        private void SpawnEffect(GameObject prefab)
+        // versCamera : l'impact est avancé vers la caméra du joueur pour ne pas être caché dans le corps de l'ennemi en vue première personne.
+        private void SpawnEffect(GameObject prefab, bool versCamera = false)
         {
             if (prefab == null)
             {
                 return;
             }
 
-            Instantiate(prefab, transform.position + Vector3.up * effectHeight, Quaternion.identity);
+            Vector3 position = transform.position + Vector3.up * effectHeight;
+            Camera cam = versCamera ? Camera.main : null;
+            if (cam != null)
+            {
+                Vector3 versJoueur = cam.transform.position - position;
+                position += versJoueur.normalized * Mathf.Min(hitEffectOffset, versJoueur.magnitude * 0.5f);
+            }
+
+            Instantiate(prefab, position, Quaternion.identity);
         }
 
         // Remet l'événement statique à zéro à chaque Play (utile si "Enter Play Mode Options" est activé).

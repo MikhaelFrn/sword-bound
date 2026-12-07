@@ -1,31 +1,36 @@
 # Sword Bound
 
-> *Gravis la tour. Terrasse le boss.*
+> *Traverse la forêt. Gravis la tour. Terrasse son gardien.*
 
-**Sword Bound** est un jeu d'action en vue à la première personne, dans l'esprit des jeux de chasse aux monstres. On affronte des ennemis à l'épée et au bouclier, on gravit une tour et on termine chaque niveau en éliminant tous les ennemis (puis le boss) avant de franchir le portail.
+**Sword Bound** est un jeu d'action à la première personne, à l'épée et au bouclier, réalisé avec **Unity 6000.2.5f1** et l'**Universal Render Pipeline (URP 17.2)**.
 
-Projet final 3D du cours *Développement de jeux vidéo 2D et 3D avec Unity* (Cégep Marie-Victorin, groupe 02), réalisé par l'équipe **Lewandoski** avec **Unity 6** et l'**Universal Render Pipeline (URP)**.
+Projet final 3D du cours *Développement de jeux vidéo 2D et 3D avec Unity* (Cégep Marie-Victorin, groupe 02), équipe **Lewandoski**.
 
 ---
 
-## Aperçu du jeu
+## Concept et histoire
 
-- Vue à la première personne, avec un corps complet animé : l'épée et le bouclier sont visibles pendant les attaques et les blocages.
-- Combat à l'épée et au bouclier : attaque, blocage qui réduit les dégâts reçus, ennemis qui ripostent.
-- Ennemis avec une IA : patrouille, détection du joueur, poursuite, attaque, retour à la patrouille.
-- Ennemis placés au hasard à chaque niveau, dont les PV et les dégâts augmentent d'un niveau à l'autre.
-- Un **boss** plus grand, plus résistant et plus dangereux.
-- Un niveau se termine quand tous les ennemis sont vaincus : le **portail** s'ouvre et mène à la suite.
-- Les ennemis vaincus peuvent laisser tomber une **potion de vie**.
-- Menu principal, menu pause, HUD (PV, ennemis restants, objets, indicateur d'accroupi) et musique originale.
+Un guerrier solitaire arrive aux abords d'une tour gardée. Pour l'atteindre, il doit d'abord nettoyer la forêt des soldats qui la protègent, puis franchir le portail qui mène à l'intérieur. Au sommet l'attend le **gardien de la tour**, un boss plus grand, plus résistant et plus dangereux que ses soldats.
 
-### Niveaux
+### Mission et objectifs
 
-| Scène | Contenu |
-|---|---|
-| `MainMenu` | Écran titre (Jouer / Quitter) |
-| `TerrainTest` | Niveau 1 : extérieur (forêt) |
-| `InTheTowerLevel` | Niveau 2 : intérieur de la tour, boss final |
+- **Niveau 1 (forêt)** : éliminer tous les ennemis ; le portail s'ouvre alors et mène au niveau 2.
+- **Niveau 2 (tour)** : éliminer les ennemis, puis le boss qui apparaît ensuite.
+- Survivre : la vie du joueur ne remonte qu'avec les potions laissées par certains ennemis.
+
+---
+
+## Déroulement d'une partie
+
+1. **Menu principal** (`MainMenu`) : **Jouer** ou **Quitter**, avec la musique du menu.
+2. **Niveau 1** (`TerrainTest`) : extérieur en forêt. Les ennemis apparaissent à des endroits aléatoires (2 au niveau 1, 3 au niveau 2). Le HUD affiche la vie, le nombre d'ennemis tués et le nombre d'ennemis restants.
+3. **Portail** : fermé au départ, il s'ouvre quand tous les ennemis du niveau sont vaincus. Le traverser charge le niveau 2.
+4. **Niveau 2** (`InTheTowerLevel`) : intérieur de la tour, sur deux étages reliés par des escaliers.
+5. **Boss** : il apparaît après les ennemis du niveau 2 et peut descendre les escaliers pour rejoindre le joueur.
+6. **Victoire** : quand le boss est vaincu, l'écran « Victoire » s'affiche (Rejouer / Menu principal).
+7. **Défaite** : si la vie du joueur tombe à zéro, l'animation de mort se joue puis l'écran « Défaite » s'affiche (Réessayer / Menu principal).
+
+À tout moment, **Échap** ouvre le menu pause (Continuer, Recommencer, Menu principal, Quitter).
 
 ---
 
@@ -43,72 +48,55 @@ Projet final 3D du cours *Développement de jeux vidéo 2D et 3D avec Unity* (C�
 | Ramasser un objet | `E` |
 | Pause | `Échap` |
 
-Les potions de vie se ramassent en marchant dessus.
+Les potions de vie se ramassent en marchant dessus (seulement si la vie n'est pas pleine).
 
 ---
 
-## Lancer le projet
+## Fonctionnalités
 
-1. Installer **Unity 6** avec la version indiquée dans `ProjectSettings/ProjectVersion.txt` (via Unity Hub).
+- **Joueur** : déplacement basé sur un `Rigidbody` (marche, sprint, saut avec tolérance après le bord et tampon d'appui, accroupi avec vérification du plafond), montée automatique des marches, corps complet animé (animations Mixamo), animation de mort.
+- **Caméra** à la première personne : sensibilité réglable, angle vertical limité, léger élargissement du champ de vision au sprint et léger balancement de la tête en marchant.
+- **Combat** : attaque à l'épée, blocage au bouclier qui réduit les dégâts reçus.
+- **Ennemis** : machine à états (patrouille, poursuite, attaque, retour), détection avec ligne de vue, apparition aléatoire (PV et dégâts réglables par niveau), effets d'impact (étincelles) et de mort (fumée).
+- **Boss** : plus grand, 5 fois plus de PV, coups plus forts ; il suit un chemin d'escalier pour changer d'étage.
+- **Butin** : potion de vie laissée au hasard par les ennemis vaincus.
+- **Progression** : compteur d'ennemis restants, portail qui s'ouvre à la fin du niveau, écrans de victoire et de défaite.
+- **Interface** : menu principal, menu pause, HUD (barre de vie, ennemis tués, ennemis restants, objets ramassés, indicateur d'accroupi).
+- **Audio** : trois musiques originales (menu, niveau 1, niveau 2) qui passent de l'une à l'autre en fondu.
+
+---
+
+## Lancer le jeu
+
+### Depuis l'éditeur
+
+1. Installer **Unity 6000.2.5f1** avec Unity Hub (module *Windows Build Support* pour faire un build).
 2. Cloner le dépôt, puis l'ouvrir avec Unity Hub (*Add > Add project from disk*).
-3. Ouvrir la scène `Assets/Scenes/MainMenu` et appuyer sur **Play**.
+3. Ouvrir `Assets/Scenes/MainMenu.unity` et appuyer sur **Play**.
 
-Ordre des scènes dans **File > Build Profiles** : `MainMenu`, `TerrainTest`, `InTheTowerLevel`.
-Plateforme cible : build Windows (PC, 64 bits).
+On peut aussi lancer directement `TerrainTest` ou `InTheTowerLevel` : le menu pause s'ajoute tout seul à chaque niveau.
 
-> Pour tester un niveau directement, on peut lancer sa scène sans passer par le menu : le menu pause s'ajoute automatiquement à chaque niveau.
+### Build Windows
+
+*File > Build Profiles* : plateforme **Windows**, architecture **x86_64**. Ordre des scènes : `MainMenu`, `TerrainTest`, `InTheTowerLevel` (`SampleScene` est dans la liste mais décochée). Cliquer sur **Build**, puis lancer le `.exe` produit.
 
 ---
 
-## Architecture
+## Structure des dossiers
 
-Le code est écrit en C#, avec des commentaires en français.
-
-| Élément | Rôle |
+| Dossier | Contenu |
 |---|---|
-| **Joueur** | Déplacement basé sur le `Rigidbody` (marche, sprint, saut avec « coyote time » et tampon d'appui, accroupi avec redimensionnement du collider et vérification du plafond), vie, mort, ramassage. |
-| **Caméra** (`CameraLook`) | Caméra première personne indépendante : le pitch tourne sur le rig, le yaw sur le joueur. |
-| **Combat** (`CombatJoueur`) | Attaque et blocage, détection des cibles par `SphereCast`, dégâts via l'interface `IDamageable`. |
-| **Ennemis** (`Assets/Enemies`) | `EnemyAI` (machine à états : patrouille, poursuite, attaque, retour, mort), `EnemyHealth`, `EnemyAnimation`. Assembly séparé (`SwordBound.Enemies`) sans dépendance vers les scripts du joueur. Voir [`Docs/Enemies.md`](Docs/Enemies.md). |
-| **Apparition** (`EnemySpawner`) | Place un nombre fixe d'ennemis au hasard à chaque chargement de niveau (loin du joueur, sans obstacle), avec des multiplicateurs de PV et de dégâts par niveau et un taux de butin. |
-| **Progression** (`LevelProgress`) | Compte les ennemis vaincus, fait apparaître le boss en finale et ouvre le portail. |
-| **Portail** (`Portal`) | Fermé au départ ; charge le niveau suivant une fois ouvert. |
-| **Potion** (`HealthPickup`) | Objet de soin qui tourne et flotte, soigne au contact, disparaît après un délai. |
-| **Audio** (`AudioManager`) | Singleton persistant entre les scènes : musique avec fondu enchaîné, effets sonores avec légère variation de hauteur. |
-| **Menus** (`Assets/Scripts/UI`) | Menu principal, menu pause, changement de scène. |
-| **HUD** (`HUDController`) | Barre de vie, ennemis restants, objets, indicateur d'accroupi. |
-
-### Choix techniques
-
-- **Communication par interface** : le joueur et les ennemis implémentent `IDamageable`, donc aucun des deux côtés n'a besoin de connaître les scripts de l'autre.
-- **Animations Humanoid** (Mixamo) avec un Animator à blend trees (marche, course, strafe, accroupi), piloté par le script de déplacement.
-- **Pas de NavMesh** : les ennemis avancent en ligne droite, ce qui reste simple et lisible pour la taille du projet.
-- **Prefabs réutilisables** : joueur, ennemi, boss, potion, effets de particules et menu pause.
-
----
-
-## Documentation
-
-- [`Docs/Enemies.md`](Docs/Enemies.md) : ennemis et boss (réglages, intégration, animations, effets).
-- Menus et pause : voir le README du dossier `Assets/Scripts/UI`.
-
----
-
-## État d'avancement
-
-**Fait**
-- [x] Environnement, joueur contrôlable (déplacement, saut, sprint, accroupi) et caméra première personne
-- [x] Attaque, blocage, PV du joueur
-- [x] Ennemis (patrouille, poursuite, retour), boss, animations et effets d'impact et de mort
-- [x] Apparition aléatoire des ennemis, PV et dégâts par niveau, compteur d'ennemis restants, portail, potions de vie
-- [x] Animator du joueur, menu principal, menu pause, HUD relié au joueur
-- [x] Musique originale
-
-### Limites connues
-
-- Les ennemis n'ont pas de pathfinding : un mur entre eux et le joueur les bloque.
-- Pas d'évitement entre ennemis.
-- Le blocage réduit les dégâts de toutes les directions (les ennemis ne transmettent pas la direction de l'attaque).
+| `Assets/Scenes` | `MainMenu`, `TerrainTest` (niveau 1), `InTheTowerLevel` (niveau 2) et leurs données d'éclairage |
+| `Assets/Scripts` | Joueur (`Mouvement.cs` : `ControleurRobot3D`), combat, GameManager, HUD, apparition des ennemis, progression, portail, potion, audio |
+| `Assets/Scripts/Camera` | `CameraLook` (souris) et `CameraEffects` (sprint, balancement) |
+| `Assets/Scripts/UI` | Menu principal, menu pause, écran de fin, changement de scène |
+| `Assets/Enemies` | Ennemis et boss : scripts (assembly `SwordBound.Enemies`), prefabs, animations, matériaux, effets |
+| `Assets/Prefabs` | Joueur (`Player 1`), GameManager, AudioManager, HUD, potion, `UI/EcranFin`, `UI/Resources/PauseMenu` |
+| `Assets/Animation`, `Assets/Models` | Animations et modèles du joueur |
+| `Assets/Music` | Les trois musiques du jeu |
+| `Assets/UI` | Logo et textures des menus |
+| `Docs` | Documentation technique : [`Camera.md`](Docs/Camera.md), [`Enemies.md`](Docs/Enemies.md), [`Menus.md`](Docs/Menus.md) |
+| Autres dossiers de `Assets` | Packs d'assets tiers (voir les crédits) |
 
 ---
 
@@ -116,19 +104,36 @@ Le code est écrit en C#, avec des commentaires en français.
 
 | Membre | GitHub | Rôle |
 |---|---|---|
-| Mikhaël | [MikhaelFrn](https://github.com/MikhaelFrn) | Joueur (déplacement, combat, animations joueur), musique, intégration des niveaux |
-| Adam | [AdamO1M](https://github.com/AdamO1M) | GameManager, HUD en jeu, prototypes de joueurs, logique collectibles, logique de déplacement joueur |
-| Hanson | [HTranInteressant](https://github.com/HTranInteressant) | Environnements (les maps des niveau), décorations, terrain de jeu, portails, navigation entre levels |
-| Mehdi | [MehdiKaouache](https://github.com/MehdiKaouache) | Ennemis (déplacement, combat, animations Ennemis), caméra 1ère personne, Accueil, menu pause, intégration des niveaux |
+| Mikhaël François | [MikhaelFrn](https://github.com/MikhaelFrn) | Joueur (déplacement, combat, animations du joueur), musique, intégration des niveaux |
+| Mehdi Kaouache | [MehdiKaouache](https://github.com/MehdiKaouache) | Ennemis et boss (IA, combat, animations, effets), caméra à la première personne, menu principal, menu pause, intégration des niveaux |
+| Hanson Tran | [HTranInteressant](https://github.com/HTranInteressant) | Environnements des niveaux, décors, terrain, portails, navigation entre les niveaux |
+| Adam Outaleb | [AdamO1M](https://github.com/AdamO1M) | GameManager, HUD, objets à ramasser, prototypes et logique de déplacement du joueur |
 
 ---
 
 ## Crédits
 
-- **Musique** : faite par Mikhaël.
-- **Personnage** : [*Lowpoly Universal Character Modular*](https://assetstore.unity.com/packages/3d/characters/lowpoly-universal-character-modular-199781) (Unity Asset Store).
-- **Environnement** : [*Low Poly Environment Nature – Free (Medieval Fantasy Series)*](https://assetstore.unity.com/packages/3d/environments/low-poly-environment-nature-free-lowpolymedieval-fantasy-series-187052) et [*Ultimate Low Poly Dungeon*](https://assetstore.unity.com/packages/3d/environments/dungeons/ultimate-low-poly-dungeon-143535) (Unity Asset Store).
-- **Animations** : Mixamo (pack *Pro Sword and Shield*).
-- **Effets visuels** : Hovl Studio.
+- **Musique** : composée par Mikhaël François (`Assets/Music`).
+- **Animations** : [Mixamo](https://www.mixamo.com) (Adobe), pack *Pro Sword and Shield*.
+- **Personnages** : *Lowpoly Universal Character Modular* (`Assets/AA_UniversalCharacter`, Unity Asset Store).
+- **Effets visuels** : packs Hovl Studio (`Assets/Hovl Studio`, Unity Asset Store).
+- **Environnements** :
+  - Polytope Studio, *Low Poly Environment Nature – Free (Medieval Fantasy Series)* (`Assets/Polytope Studio`) ;
+  - BrokenVector, *Ultimate Low Poly Dungeon* (`Assets/BrokenVector`) ;
+  - autres packs présents dans le projet : `CastlePack`, `TentPack`, `BasAssetStore/LowPolyVillage`, `Easy3D/Stylized Farm Asset Pack - Small`, `RetroStyleGames`, `3Dynamite/Real Ivy`, `IgniteCoders/Simple Water Shader`, `kawetofe_Assets` (Unity Asset Store).
+- **Portail** : *Procedural Portal Effect* (`Assets/Procedural Portal Effect`).
+- **Polices** : `LiberationSans` (fournie avec TextMesh Pro, licence SIL Open Font License) pour le HUD ; police intégrée de Unity (`LegacyRuntime`) pour les menus.
 
-> Les assets provenant de l'Asset Store et de Mixamo restent la propriété de leurs auteurs et ne peuvent pas être redistribués en dehors du projet.
+> Les assets de l'Asset Store et de Mixamo restent la propriété de leurs auteurs et ne peuvent pas être redistribués en dehors du projet.
+
+---
+
+## Limites connues
+
+- **Pas d'effets sonores** : le projet ne contient que les trois musiques. Le code prévoit des sons (ouverture et entrée du portail, ramassage d'une potion), mais aucun fichier n'y est assigné.
+- **Pas de NavMesh** : les ennemis avancent en ligne droite ; un mur entre eux et le joueur les bloque, et ils finissent par revenir à leur patrouille. Seul le boss suit un chemin pour descendre les escaliers.
+- Pas d'évitement entre ennemis (ils peuvent se pousser).
+- Le blocage réduit les dégâts de toutes les directions.
+- Les dégâts des ennemis sont décidés par la distance, pas par une collision de l'épée.
+- Le boss utilise les mêmes animations que les ennemis, agrandies.
+- Quelques arbres du pack de végétation utilisent un ancien shader (`Nature/Soft Occlusion`) : Unity affiche des avertissements à leur sujet dans la console de l'éditeur.

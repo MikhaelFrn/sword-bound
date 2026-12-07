@@ -6,6 +6,8 @@
 |---|---|
 | `Assets/Scenes/MainMenu.unity` | Écran titre : **Jouer** (charge `TerrainTest`) et **Quitter**. Scène 0 du Build. |
 | `Assets/Prefabs/UI/Resources/PauseMenu.prefab` | Menu pause : **Continuer**, **Recommencer**, **Menu principal**, **Quitter**. |
+| `Assets/Prefabs/UI/EcranFin.prefab` | Écran de fin, placé dans chaque niveau : **Défaite** à la mort du joueur (Réessayer / Menu principal), **Victoire** quand le boss du dernier niveau est vaincu (Rejouer / Menu principal). |
+| `Assets/Scripts/UI/EcranFin.cs` | Logique de l'écran de fin (temps figé, curseur libéré, pause bloquée pendant l'affichage). |
 | `Assets/Scripts/UI/MainMenu.cs` | Logique de l'écran titre. |
 | `Assets/Scripts/UI/PauseMenu.cs` | Pause (Échap / Start manette), `Time.timeScale`, ajout automatique dans les niveaux. |
 | `Assets/Scripts/UI/SceneLoader.cs` | Noms des scènes et changements de scène (un seul endroit à modifier). |
@@ -15,13 +17,13 @@
 | `Assets/UI/Logo/` | `Logo_Emblem.png` (menu principal) et `Logo_Wordmark.png` (menu pause). |
 | `Assets/UI/Menu/` | Textures de l'UI : vignette, lueur, fond et contour arrondis des boutons, séparateur. |
 
-Ordre du Build (File > Build Profiles > Scene List) : `0 MainMenu`, `1 TerrainTest`. `SampleScene` reste dans la liste mais décochée.
+Ordre du Build (File > Build Profiles > Scene List) : `MainMenu`, `TerrainTest`, `InTheTowerLevel`. `SampleScene` reste dans la liste mais décochée.
 
 ## Le menu pause est ajouté tout seul
 
 **Il n'y a rien à glisser dans `TerrainTest`.** À chaque chargement d'une scène qui est **dans le Build** et qui n'est **pas** `MainMenu`, `PauseMenu` instancie le prefab s'il n'y en a pas déjà un dans la scène. Les scènes de démo des packs d'assets (hors Build) ne sont pas touchées.
 
-- Une nouvelle scène de niveau (ex. `InTheTowerLevel`) a le menu pause dès qu'on l'ajoute au Build.
+- Une nouvelle scène de niveau a le menu pause dès qu'on l'ajoute au Build (c'est le cas de `InTheTowerLevel`).
 - Pour personnaliser le menu dans une scène, glissez le prefab dans la scène : l'ajout automatique ne fera alors rien.
 - Pour désactiver complètement l'ajout automatique : `PauseMenu.AutoSpawn = false;`
 
@@ -66,5 +68,5 @@ Modifier `SceneLoader.FirstLevelScene` (ou le champ **First Level Scene** du com
 
 Palette du logo : or patiné `#D4A951`, brun foncé `#2B2118`, noir chaud `#0E0C0A`, texte crème `#EDE3CF`.
 Les boutons ont la transition Unity à **None** : c'est `MenuButtonFX` qui gère les couleurs et l'échelle (réglables dans l'Inspector).
-Texte en `Text` intégré (police `LegacyRuntime`) : TextMesh Pro n'est pas importé dans le projet.
+Texte des menus en `Text` intégré (police `LegacyRuntime`). Le HUD utilise TextMesh Pro (police `LiberationSans SDF`).
 Canvas Scaler : Scale With Screen Size, 1920×1080, Match 0.5 (vérifié en 16:9, 16:10 et 4:3).
