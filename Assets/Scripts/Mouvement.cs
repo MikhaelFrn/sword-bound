@@ -88,6 +88,9 @@ public class ControleurRobot3D : MonoBehaviour, IDegats, IDamageable
     public bool EstAuSol => tempsDepuisSol <= 0.2f;
     public bool EstEnSprint => sprint;
     public bool EstMort => estMort;
+
+    /// <summary>Appelé une fois, quand la vie du joueur tombe à zéro (écran de défaite).</summary>
+    public event System.Action Mort;
     public int PointsDeVie => pointsDeVie;
     public int PointsDeVieMax => pointsDeVieMax;
     public IReadOnlyList<GameObject> Inventaire => inventaire;
@@ -268,7 +271,9 @@ public class ControleurRobot3D : MonoBehaviour, IDegats, IDamageable
         if (cameraLook != null) cameraLook.LookEnabled = false;   // libère aussi le curseur
 
         PauseMenu.PauseAllowed = false;                           // pas de pause par-dessus la mort
-        if (delaiRedemarrage > 0f) Invoke(nameof(Redemarrer), delaiRedemarrage);
+        // Un écran de défaite abonné à Mort remplace le rechargement automatique.
+        if (Mort != null) Mort.Invoke();
+        else if (delaiRedemarrage > 0f) Invoke(nameof(Redemarrer), delaiRedemarrage);
 
         Debug.Log("Le joueur est mort !");
     }
