@@ -6088,6 +6088,14 @@ PrefabInstance:
       value: Portal yellow
       objectReference: {fileID: 0}
     - target: {fileID: 7305353887903061672, guid: 5ad33d58a66ab154a89c9e88255601e5, type: 3}
+      propertyPath: sonEntree
+      value: 
+      objectReference: {fileID: 8300000, guid: 88342d7f1a3e93841b5b94fbcd60b8cd, type: 3}
+    - target: {fileID: 7305353887903061672, guid: 5ad33d58a66ab154a89c9e88255601e5, type: 3}
+      propertyPath: sonOuverture
+      value: 
+      objectReference: {fileID: 8300000, guid: 0c89bfb830044694380940bf949f47d9, type: 3}
+    - target: {fileID: 7305353887903061672, guid: 5ad33d58a66ab154a89c9e88255601e5, type: 3}
       propertyPath: objetsVisiblesQuandOuvert.Array.size
       value: 1
       objectReference: {fileID: 0}

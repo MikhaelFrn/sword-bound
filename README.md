@@ -62,7 +62,7 @@ Les potions de vie se ramassent en marchant dessus (seulement si la vie n'est pa
 - **Butin** : potion de vie laissée au hasard par les ennemis vaincus.
 - **Progression** : compteur d'ennemis restants, portail qui s'ouvre à la fin du niveau, écrans de victoire et de défaite.
 - **Interface** : menu principal, menu pause, HUD (barre de vie, ennemis tués, ennemis restants, objets ramassés, indicateur d'accroupi).
-- **Audio** : trois musiques originales (menu, niveau 1, niveau 2) qui passent de l'une à l'autre en fondu.
+- **Audio** : trois musiques originales (menu, niveau 1, niveau 2) qui passent de l'une à l'autre en fondu, et des effets sonores discrets avec une légère variation de hauteur : coups d'épée (dans le vide ou au contact), blocage, coups reçus et mort du joueur, ramassage, potion, portail (ouverture et passage), boutons des menus, écrans de victoire et de défaite. Les sons des ennemis (coup reçu, attaque, mort) sont en 3D et plus graves pour le boss.
 
 ---
 
@@ -94,6 +94,7 @@ On peut aussi lancer directement `TerrainTest` ou `InTheTowerLevel` : le menu pa
 | `Assets/Prefabs` | Joueur (`Player 1`), GameManager, AudioManager, HUD, potion, `UI/EcranFin`, `UI/Resources/PauseMenu` |
 | `Assets/Animation`, `Assets/Models` | Animations et modèles du joueur |
 | `Assets/Music` | Les trois musiques du jeu |
+| `Assets/Audio/SFX` | Les 15 effets sonores (Kenney, CC0) et leur fichier `CREDITS.txt` |
 | `Assets/UI` | Logo et textures des menus |
 | `Docs` | Documentation technique : [`Camera.md`](Docs/Camera.md), [`Enemies.md`](Docs/Enemies.md), [`Menus.md`](Docs/Menus.md) |
 | Autres dossiers de `Assets` | Packs d'assets tiers (voir les crédits) |
@@ -114,6 +115,7 @@ On peut aussi lancer directement `TerrainTest` ou `InTheTowerLevel` : le menu pa
 ## Crédits
 
 - **Musique** : composée par Mikhaël François (`Assets/Music`).
+- **Effets sonores** : Kenney ([kenney.nl](https://kenney.nl)), packs [*RPG Audio*](https://kenney.nl/assets/rpg-audio) et [*Impact Sounds*](https://kenney.nl/assets/impact-sounds), licence CC0 (domaine public). Détail dans `Assets/Audio/SFX/CREDITS.txt`.
 - **Animations** : [Mixamo](https://www.mixamo.com) (Adobe), pack *Pro Sword and Shield*.
 - **Personnages** : *Lowpoly Universal Character Modular* (`Assets/AA_UniversalCharacter`, Unity Asset Store).
 - **Effets visuels** : packs Hovl Studio (`Assets/Hovl Studio`, Unity Asset Store).
@@ -130,7 +132,6 @@ On peut aussi lancer directement `TerrainTest` ou `InTheTowerLevel` : le menu pa
 
 ## Limites connues
 
-- **Pas d'effets sonores** : le projet ne contient que les trois musiques. Le code prévoit des sons (ouverture et entrée du portail, ramassage d'une potion), mais aucun fichier n'y est assigné.
 - **Pas de NavMesh** : les ennemis avancent en ligne droite ; un mur entre eux et le joueur les bloque, et ils finissent par revenir à leur patrouille. Seul le boss suit un chemin pour descendre les escaliers.
 - Pas d'évitement entre ennemis (ils peuvent se pousser).
 - Le blocage réduit les dégâts de toutes les directions.

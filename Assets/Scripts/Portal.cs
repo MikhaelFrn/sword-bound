@@ -20,6 +20,7 @@ public class Portal : MonoBehaviour
     [Header("Sons")]
     [SerializeField] private AudioClip sonOuverture;
     [SerializeField] private AudioClip sonEntree;
+    [SerializeField, Range(0f, 1f)] private float volumeSons = 0.45f;
 
     private bool ouvert;
     private bool enChargement;
@@ -90,11 +91,8 @@ public class Portal : MonoBehaviour
         }
     }
 
-    private static void Jouer(AudioClip clip)
+    private void Jouer(AudioClip clip)
     {
-        if (clip != null && AudioManager.Instance != null)
-        {
-            AudioManager.Instance.PlaySFX(clip);
-        }
+        AudioManager.Jouer(clip, volumeSons);
     }
 }

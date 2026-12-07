@@ -27,6 +27,12 @@ public class MenuButtonFX : MonoBehaviour,
     [SerializeField] private Color labelNormal = new Color32(0xED, 0xE3, 0xCF, 0xFF);
     [SerializeField] private Color labelHighlighted = new Color32(0xD4, 0xA9, 0x51, 0xFF);
 
+    [Header("Sons (2D)")]
+    [SerializeField] private AudioClip sonClic;
+    [SerializeField] private AudioClip sonSurvol;
+    [SerializeField, Range(0f, 1f)] private float volumeClic = 0.3f;
+    [SerializeField, Range(0f, 1f)] private float volumeSurvol = 0.12f;
+
     [Header("Mouvement")]
     [SerializeField, Min(1f)] private float highlightScale = 1.04f;
     [SerializeField, Range(0.8f, 1f)] private float pressedScale = 0.97f;
@@ -43,6 +49,7 @@ public class MenuButtonFX : MonoBehaviour,
     private void Awake()
     {
         button = GetComponent<Button>();
+        if (button != null) button.onClick.AddListener(() => AudioManager.Jouer(sonClic, volumeClic));
         ApplyVisuals();
     }
 
@@ -93,6 +100,7 @@ public class MenuButtonFX : MonoBehaviour,
 
     public void OnPointerEnter(PointerEventData eventData)
     {
+        if (!hovered && button != null && button.IsInteractable()) AudioManager.Jouer(sonSurvol, volumeSurvol);
         hovered = true;
         // Le survol sélectionne aussi le bouton : jamais deux boutons en surbrillance (souris + clavier).
         if (EventSystem.current != null && button != null && button.IsInteractable())

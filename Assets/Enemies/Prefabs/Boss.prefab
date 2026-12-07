@@ -52,6 +52,14 @@ PrefabInstance:
       propertyPath: attackRangeTolerance
       value: 0.5
       objectReference: {fileID: 0}
+    - target: {fileID: 4000343314525912440, guid: fcf7ce76e27c64345b93e4498ee8a5fa, type: 3}
+      propertyPath: hauteur
+      value: 0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4000343314525912440, guid: fcf7ce76e27c64345b93e4498ee8a5fa, type: 3}
+      propertyPath: distanceMax
+      value: 35
+      objectReference: {fileID: 0}
     - target: {fileID: 5515273204055215567, guid: fcf7ce76e27c64345b93e4498ee8a5fa, type: 3}
       propertyPath: isBoss
       value: 1

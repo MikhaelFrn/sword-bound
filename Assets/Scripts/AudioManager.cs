@@ -41,6 +41,7 @@ public class AudioManager : MonoBehaviour
         sfx = gameObject.AddComponent<AudioSource>();
         sfx.playOnAwake = false;
         sfx.outputAudioMixerGroup = groupeSFX;
+        sfx.ignoreListenerPause = true; // les boutons des menus restent audibles pendant la pause
     }
 
     private AudioSource CreerSourceMusique()
@@ -102,12 +103,18 @@ public class AudioManager : MonoBehaviour
 
     // ------------------------------------------------------------------ SFX
 
-    /// <summary>Joue un son une fois, avec une légère variation de hauteur.</summary>
-    public void PlaySFX(AudioClip clip, float volume = 1f)
+    /// <summary>Joue un son une fois (2D), avec une légère variation de hauteur. hauteur &lt; 1 = plus grave.</summary>
+    public void PlaySFX(AudioClip clip, float volume = 1f, float hauteur = 1f)
     {
         if (clip == null) return;
-        sfx.pitch = 1f + Random.Range(-variationPitch, variationPitch);
+        sfx.pitch = hauteur * (1f + Random.Range(-variationPitch, variationPitch));
         sfx.PlayOneShot(clip, volume * volumeSFX);
+    }
+
+    /// <summary>Raccourci sans risque : ne fait rien s'il n'y a pas d'AudioManager ou pas de clip.</summary>
+    public static void Jouer(AudioClip clip, float volume = 1f, float hauteur = 1f)
+    {
+        if (clip != null && Instance != null) Instance.PlaySFX(clip, volume, hauteur);
     }
 
     /// <summary>Joue un son au hasard parmi plusieurs (pas, coups, grognements...).</summary>

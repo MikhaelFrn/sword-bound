@@ -113,6 +113,9 @@ namespace SwordBound.Enemies
         /// <summary>Appelé à chaque changement d'état.</summary>
         public event Action<EnemyState> OnStateChanged;
 
+        /// <summary>Appelé au début de chaque coup d'épée (ex. : son d'attaque).</summary>
+        public event Action OnAttackStarted;
+
         public Transform Target => target;
         public int AttackDamage => attackDamage;
         public float WalkSpeed => walkSpeed;
@@ -358,6 +361,7 @@ namespace SwordBound.Enemies
                 swinging = true;
                 hitTime = Time.time + attackHitDelay;
                 nextAttackTime = Time.time + attackCooldown;
+                OnAttackStarted?.Invoke();
                 if (enemyAnimation != null)
                 {
                     enemyAnimation.PlayAttack();

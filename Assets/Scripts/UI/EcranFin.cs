@@ -40,6 +40,12 @@ public class EcranFin : MonoBehaviour
     [SerializeField] private string texteRejouer = "Rejouer";
     [SerializeField] private string texteReessayer = "Réessayer";
 
+    [Header("Sons (2D)")]
+    [SerializeField] private AudioClip sonFin;
+    [SerializeField, Range(0f, 1f)] private float volumeSonFin = 0.5f;
+    [Tooltip("Hauteur du son de défaite (plus grave que la victoire).")]
+    [SerializeField, Range(0.5f, 1.5f)] private float hauteurDefaite = 0.7f;
+
     private LevelProgress progression;
     private ControleurRobot3D joueur;
     private Coroutine enAttente;
@@ -115,6 +121,7 @@ public class EcranFin : MonoBehaviour
         Time.timeScale = 0f;
         MenuUtility.FreeCursor();
         if (menuRoot != null) menuRoot.SetActive(true);
+        AudioManager.Jouer(sonFin, volumeSonFin, EstVictoire ? 1f : hauteurDefaite);
         if (boutonPrincipal != null) MenuUtility.Select(boutonPrincipal.gameObject);
     }
 

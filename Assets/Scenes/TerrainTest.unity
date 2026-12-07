@@ -3644,8 +3644,9 @@ MonoBehaviour:
   ouvertAuDepart: 0
   objetsVisiblesQuandOuvert:
   - {fileID: 347954177}
-  sonOuverture: {fileID: 0}
-  sonEntree: {fileID: 0}
+  sonOuverture: {fileID: 8300000, guid: 0c89bfb830044694380940bf949f47d9, type: 3}
+  sonEntree: {fileID: 8300000, guid: 88342d7f1a3e93841b5b94fbcd60b8cd, type: 3}
+  volumeSons: 0.45
 --- !u!4 &1298998537
 Transform:
   m_ObjectHideFlags: 0

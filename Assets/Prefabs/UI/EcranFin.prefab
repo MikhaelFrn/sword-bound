@@ -467,6 +467,10 @@ MonoBehaviour:
   frameHighlighted: {r: 0.83137256, g: 0.6627451, b: 0.31764707, a: 1}
   labelNormal: {r: 0.92941177, g: 0.8901961, b: 0.8117647, a: 1}
   labelHighlighted: {r: 0.83137256, g: 0.6627451, b: 0.31764707, a: 1}
+  sonClic: {fileID: 8300000, guid: 477d13199cad9e84e92a0188a0e822ce, type: 3}
+  sonSurvol: {fileID: 8300000, guid: 2d85ea471f911e544b100e02d91f32c4, type: 3}
+  volumeClic: 0.3
+  volumeSurvol: 0.12
   highlightScale: 1.04
   pressedScale: 0.97
   speed: 14
@@ -957,6 +961,9 @@ MonoBehaviour:
   messageDefaite: "Votre h\xE9ros est tomb\xE9 au combat."
   texteRejouer: Rejouer
   texteReessayer: "R\xE9essayer"
+  sonFin: {fileID: 8300000, guid: 8eb82172b083f6447bcee0fb5751b501, type: 3}
+  volumeSonFin: 0.5
+  hauteurDefaite: 0.7
 --- !u!1 &4594225977397067622
 GameObject:
   m_ObjectHideFlags: 0
@@ -1473,6 +1480,10 @@ MonoBehaviour:
   frameHighlighted: {r: 0.83137256, g: 0.6627451, b: 0.31764707, a: 1}
   labelNormal: {r: 0.92941177, g: 0.8901961, b: 0.8117647, a: 1}
   labelHighlighted: {r: 0.83137256, g: 0.6627451, b: 0.31764707, a: 1}
+  sonClic: {fileID: 8300000, guid: 477d13199cad9e84e92a0188a0e822ce, type: 3}
+  sonSurvol: {fileID: 8300000, guid: 2d85ea471f911e544b100e02d91f32c4, type: 3}
+  volumeClic: 0.3
+  volumeSurvol: 0.12
   highlightScale: 1.04
   pressedScale: 0.97
   speed: 14

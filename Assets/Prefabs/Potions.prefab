@@ -130,4 +130,5 @@ MonoBehaviour:
   amplitudeFlottement: 0.15
   vitesseFlottement: 2
   effetRamassage: {fileID: 0}
-  sonRamassage: {fileID: 0}
+  sonRamassage: {fileID: 8300000, guid: bb811e818a8d3c04abcab84341981a7d, type: 3}
+  volumeSon: 0.45

@@ -6898,6 +6898,11 @@ MonoBehaviour:
   combat: {fileID: 0}
   cameraLook: {fileID: 0}
   hud: {fileID: 0}
+  sonTouche: {fileID: 8300000, guid: 61e774dfa025d1540ade3b1c56570acc, type: 3}
+  sonBlocage: {fileID: 8300000, guid: f867b1089d2e9714e92a8c92ed71c292, type: 3}
+  sonMort: {fileID: 8300000, guid: f5dc0aa60a120f7419b221c300cead97, type: 3}
+  sonRamassage: {fileID: 8300000, guid: 2505ce4a298698a4c8b12a76ec18951a, type: 3}
+  volumeSons: 0.45
   toucheRamasser: 101
   porteeRamassage: 1.5
   tagRamassable: Ramassable
@@ -6948,6 +6953,9 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   animator: {fileID: 0}
+  sonCoupVide: {fileID: 8300000, guid: cb01751781802fc40a6b185e86a9d0c1, type: 3}
+  sonCoupTouche: {fileID: 8300000, guid: d2ab97c876b28384fa35504764aa02b7, type: 3}
+  volumeSons: 0.35
 --- !u!1 &4873945538075574180
 GameObject:
   m_ObjectHideFlags: 0

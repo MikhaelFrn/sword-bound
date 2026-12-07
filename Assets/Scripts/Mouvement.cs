@@ -44,6 +44,13 @@ public class ControleurRobot3D : MonoBehaviour, IDegats, IDamageable
     [Tooltip("Laisser vide : cherché automatiquement dans la scène.")]
     [SerializeField] private HUDController hud;
 
+    [Header("Sons")]
+    [SerializeField] private AudioClip sonTouche;
+    [SerializeField] private AudioClip sonBlocage;
+    [SerializeField] private AudioClip sonMort;
+    [SerializeField] private AudioClip sonRamassage;
+    [SerializeField, Range(0f, 1f)] private float volumeSons = 0.45f;
+
     [Header("Ramassage")]
     [SerializeField] private KeyCode toucheRamasser = KeyCode.E;
     [SerializeField] private float porteeRamassage = 1.5f;
@@ -284,6 +291,7 @@ public class ControleurRobot3D : MonoBehaviour, IDegats, IDamageable
     {
         if (estMort) return;
 
+        bool bloque = false;
         if (combat != null && combat.EstBloque)
         {
             Vector3 versSource = origine - transform.position;
@@ -292,8 +300,10 @@ public class ControleurRobot3D : MonoBehaviour, IDegats, IDamageable
                 Vector3.Angle(transform.forward, versSource) <= angleBlocage * 0.5f)
             {
                 degats *= degatsEnBlocage;
+                bloque = true;
             }
         }
+        AudioManager.Jouer(bloque ? sonBlocage : sonTouche, volumeSons);
 
         pointsDeVie = Mathf.Max(0, pointsDeVie - Mathf.CeilToInt(degats));
         MettreAJourVieHud();
@@ -325,6 +335,7 @@ public class ControleurRobot3D : MonoBehaviour, IDegats, IDamageable
         sprint = false;
 
         if (animator != null) animator.SetTrigger(AnimMort);
+        AudioManager.Jouer(sonMort, volumeSons);
         if (combat != null) combat.enabled = false;               // plus d'attaque ni de blocage
         if (cameraLook != null) cameraLook.LookEnabled = false;   // libère aussi le curseur
 
@@ -369,6 +380,7 @@ public class ControleurRobot3D : MonoBehaviour, IDegats, IDamageable
         {
             inventaire.Add(plusProche);
             plusProche.SetActive(false);
+            AudioManager.Jouer(sonRamassage, volumeSons);
             if (hud != null) hud.SetItemCount(inventaire.Count);
             Debug.Log("Objet ramassé : " + plusProche.name);
         }

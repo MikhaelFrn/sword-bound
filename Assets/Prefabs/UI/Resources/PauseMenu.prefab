@@ -479,6 +479,10 @@ MonoBehaviour:
   frameHighlighted: {r: 0.83137256, g: 0.6627451, b: 0.31764707, a: 1}
   labelNormal: {r: 0.92941177, g: 0.8901961, b: 0.8117647, a: 1}
   labelHighlighted: {r: 0.83137256, g: 0.6627451, b: 0.31764707, a: 1}
+  sonClic: {fileID: 8300000, guid: 477d13199cad9e84e92a0188a0e822ce, type: 3}
+  sonSurvol: {fileID: 8300000, guid: 2d85ea471f911e544b100e02d91f32c4, type: 3}
+  volumeClic: 0.3
+  volumeSurvol: 0.12
   highlightScale: 1.04
   pressedScale: 0.97
   speed: 14
@@ -756,6 +760,10 @@ MonoBehaviour:
   frameHighlighted: {r: 0.83137256, g: 0.6627451, b: 0.31764707, a: 1}
   labelNormal: {r: 0.92941177, g: 0.8901961, b: 0.8117647, a: 1}
   labelHighlighted: {r: 0.83137256, g: 0.6627451, b: 0.31764707, a: 1}
+  sonClic: {fileID: 8300000, guid: 477d13199cad9e84e92a0188a0e822ce, type: 3}
+  sonSurvol: {fileID: 8300000, guid: 2d85ea471f911e544b100e02d91f32c4, type: 3}
+  volumeClic: 0.3
+  volumeSurvol: 0.12
   highlightScale: 1.04
   pressedScale: 0.97
   speed: 14
@@ -1843,6 +1851,10 @@ MonoBehaviour:
   frameHighlighted: {r: 0.83137256, g: 0.6627451, b: 0.31764707, a: 1}
   labelNormal: {r: 0.92941177, g: 0.8901961, b: 0.8117647, a: 1}
   labelHighlighted: {r: 0.83137256, g: 0.6627451, b: 0.31764707, a: 1}
+  sonClic: {fileID: 8300000, guid: 477d13199cad9e84e92a0188a0e822ce, type: 3}
+  sonSurvol: {fileID: 8300000, guid: 2d85ea471f911e544b100e02d91f32c4, type: 3}
+  volumeClic: 0.3
+  volumeSurvol: 0.12
   highlightScale: 1.04
   pressedScale: 0.97
   speed: 14
@@ -2024,6 +2036,10 @@ MonoBehaviour:
   frameHighlighted: {r: 0.83137256, g: 0.6627451, b: 0.31764707, a: 1}
   labelNormal: {r: 0.92941177, g: 0.8901961, b: 0.8117647, a: 1}
   labelHighlighted: {r: 0.83137256, g: 0.6627451, b: 0.31764707, a: 1}
+  sonClic: {fileID: 8300000, guid: 477d13199cad9e84e92a0188a0e822ce, type: 3}
+  sonSurvol: {fileID: 8300000, guid: 2d85ea471f911e544b100e02d91f32c4, type: 3}
+  volumeClic: 0.3
+  volumeSurvol: 0.12
   highlightScale: 1.04
   pressedScale: 0.97
   speed: 14

@@ -23,6 +23,11 @@ public class CombatJoueur : MonoBehaviour
     [Header("Animation")]
     [SerializeField] private Animator animator;
 
+    [Header("Sons")]
+    [SerializeField] private AudioClip sonCoupVide;
+    [SerializeField] private AudioClip sonCoupTouche;
+    [SerializeField, Range(0f, 1f)] private float volumeSons = 0.35f;
+
     private static readonly int AnimAttaque = Animator.StringToHash("Attaque");
     private static readonly int AnimBloque = Animator.StringToHash("Bloque");
 
@@ -74,6 +79,7 @@ public class CombatJoueur : MonoBehaviour
             o.position, rayon, o.forward, portee, couchesCibles, QueryTriggerInteraction.Ignore);
 
         var dejaTouches = new System.Collections.Generic.HashSet<Component>();
+        bool aTouche = false;
 
         foreach (RaycastHit h in touches)
         {
@@ -83,8 +89,11 @@ public class CombatJoueur : MonoBehaviour
             if (cible is Component c && !cible.IsDead && dejaTouches.Add(c))
             {
                 cible.TakeDamage(Mathf.RoundToInt(degats));
+                aTouche = true;
             }
         }
+
+        AudioManager.Jouer(aTouche ? sonCoupTouche : sonCoupVide, volumeSons);
     }
 
     private void OnDrawGizmosSelected()

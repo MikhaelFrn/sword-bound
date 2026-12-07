@@ -20,6 +20,7 @@ public class HealthPickup : MonoBehaviour
 
     [Header("Son")]
     [SerializeField] private AudioClip sonRamassage;
+    [SerializeField, Range(0f, 1f)] private float volumeSon = 0.45f;
 
     private Vector3 positionDepart;
     private float decalage;
@@ -59,10 +60,7 @@ public class HealthPickup : MonoBehaviour
         ramasse = true;
         joueur.Soigner(pointsDeVie);
 
-        if (sonRamassage != null && AudioManager.Instance != null)
-        {
-            AudioManager.Instance.PlaySFX(sonRamassage);
-        }
+        AudioManager.Jouer(sonRamassage, volumeSon);
         if (effetRamassage != null)
         {
             Instantiate(effetRamassage, transform.position, Quaternion.identity);
