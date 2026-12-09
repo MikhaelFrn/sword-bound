@@ -14,7 +14,7 @@ Un guerrier solitaire arrive aux abords d'une tour gardée. Pour l'atteindre, il
 
 ### Mission et objectifs
 
-- **Niveau 1 (forêt)** : éliminer tous les ennemis ; le portail s'ouvre alors et mène au niveau 2.
+- **Niveau 1 (forêt)** : éliminer les 2 ennemis, puis le boss qui apparaît devant le portail ; une fois le boss vaincu, le portail s'ouvre et mène au niveau 2.
 - **Niveau 2 (tour)** : éliminer les ennemis, puis le boss qui apparaît ensuite.
 - Survivre : la vie du joueur ne remonte qu'avec les potions laissées par certains ennemis.
 
@@ -24,7 +24,7 @@ Un guerrier solitaire arrive aux abords d'une tour gardée. Pour l'atteindre, il
 
 1. **Menu principal** (`MainMenu`) : **Jouer** ou **Quitter**, avec la musique du menu.
 2. **Niveau 1** (`TerrainTest`) : extérieur en forêt. Les ennemis apparaissent à des endroits aléatoires (2 au niveau 1, 3 au niveau 2). Le HUD affiche la vie, le nombre d'ennemis tués et le nombre d'ennemis restants.
-3. **Portail** : fermé au départ, il s'ouvre quand tous les ennemis du niveau sont vaincus. Le traverser charge le niveau 2.
+3. **Portail** : fermé au départ. Après les 2 ennemis du niveau 1, un boss apparaît devant le portail ; le portail s'ouvre quand ce boss est vaincu. Le traverser charge le niveau 2.
 4. **Niveau 2** (`InTheTowerLevel`) : intérieur de la tour, sur deux étages reliés par des escaliers.
 5. **Boss** : il apparaît après les ennemis du niveau 2 et peut descendre les escaliers pour rejoindre le joueur.
 6. **Victoire** : quand le boss est vaincu, l'écran « Victoire » s'affiche (Rejouer / Menu principal).
