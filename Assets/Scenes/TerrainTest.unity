@@ -171,6 +171,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Boss
       objectReference: {fileID: 0}
+    - target: {fileID: 7071112290581469724, guid: 83aff188e10c54940b9d1560fc589bed, type: 3}
+      propertyPath: maxHealth
+      value: 250
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -328,6 +332,22 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3287948611943350881, guid: 0f3d14a9a6b2ceb469c15d151552a614, type: 3}
   m_PrefabInstance: {fileID: 173122107}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &106099032 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1864192132832397796, guid: d467229115a8848459e8fe4ab97dd942, type: 3}
+  m_PrefabInstance: {fileID: 3808758093471263676}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &106099033 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3859501232942318944, guid: d467229115a8848459e8fe4ab97dd942, type: 3}
+  m_PrefabInstance: {fileID: 3808758093471263676}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d46ffbb7665ceb54499de29a8112efdd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraLook
 --- !u!1 &130400141
 GameObject:
   m_ObjectHideFlags: 0
@@ -583,7 +603,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1298998537}
+    m_TransformParent: {fileID: 465805146}
     m_Modifications:
     - target: {fileID: 3955808756769843235, guid: 0af7958a0cdae2043b88741c48ab1657, type: 3}
       propertyPath: m_Name
@@ -1617,6 +1637,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 465805146}
+  - component: {fileID: 465805147}
+  - component: {fileID: 465805148}
+  - component: {fileID: 465805149}
   m_Layer: 0
   m_Name: Portal
   m_TagString: Untagged
@@ -1639,9 +1662,77 @@ Transform:
   m_Children:
   - {fileID: 99928280}
   - {fileID: 1020188760}
-  - {fileID: 1298998537}
+  - {fileID: 223763604}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &465805147
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 465805145}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 10, y: 10, z: 3}
+  m_Center: {x: -2, y: -2, z: 0}
+--- !u!114 &465805148
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 465805145}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae76257b752ff414ab2c3e57723f9b8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Portal
+  sceneSuivante: InTheTowerLevel
+  ouvertAuDepart: 0
+  objetsVisiblesQuandOuvert:
+  - {fileID: 347954177}
+  distanceEntree: 2.5
+  centrePortail: {fileID: 223763604}
+  sonOuverture: {fileID: 0}
+  sonEntree: {fileID: 0}
+--- !u!54 &465805149
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 465805145}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 1
 --- !u!1001 &474310752
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3529,80 +3620,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8538857876884080636, guid: 08de285c5bbda8e40a1cae1ba1f4ca9c, type: 3}
   m_PrefabInstance: {fileID: 1774292811}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1298998535
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1298998537}
-  - component: {fileID: 1298998538}
-  - component: {fileID: 1298998536}
-  m_Layer: 0
-  m_Name: PortalBody
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1298998536
+--- !u!114 &1286825429 stripped
 MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 2208663058195143327, guid: 9027e3af90a55e942a6a0358608edeb5, type: 3}
+  m_PrefabInstance: {fileID: 2131017101}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1298998535}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae76257b752ff414ab2c3e57723f9b8e, type: 3}
+  m_Script: {fileID: 11500000, guid: 63f814f59cce1de4f9a0f5c6982b9b31, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Portal
-  sceneSuivante: InTheTowerLevel
-  ouvertAuDepart: 0
-  objetsVisiblesQuandOuvert:
-  - {fileID: 347954177}
-  sonOuverture: {fileID: 0}
-  sonEntree: {fileID: 0}
---- !u!4 &1298998537
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1298998535}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 223763604}
-  m_Father: {fileID: 465805146}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &1298998538
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1298998535}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::HUDController
 --- !u!1001 &1323063522
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4944,6 +4972,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: HudObject
       objectReference: {fileID: 0}
+    - target: {fileID: 2208663058195143327, guid: 9027e3af90a55e942a6a0358608edeb5, type: 3}
+      propertyPath: progression
+      value: 
+      objectReference: {fileID: 1737578468}
+    - target: {fileID: 2208663058195143327, guid: 9027e3af90a55e942a6a0358608edeb5, type: 3}
+      propertyPath: compteurEnnemis
+      value: 
+      objectReference: {fileID: 448183423}
     - target: {fileID: 4976865043809214865, guid: 9027e3af90a55e942a6a0358608edeb5, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -5052,7 +5088,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63f814f59cce1de4f9a0f5c6982b9b31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HUDController
-  healthFill: {fileID: 0}
+  healthFill: {fileID: 2131017104}
   healthText: {fileID: 0}
   killCountText: {fileID: 850679542}
   itemCountText: {fileID: 1872411705}
@@ -5061,6 +5097,17 @@ MonoBehaviour:
   crouchLerpSpeed: 15
   progression: {fileID: 1737578468}
   compteurEnnemis: {fileID: 448183423}
+--- !u!114 &2131017104 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4872869906576196933, guid: 9027e3af90a55e942a6a0358608edeb5, type: 3}
+  m_PrefabInstance: {fileID: 2131017101}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1001 &2134998442
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5131,6 +5178,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 807756507696730834, guid: d467229115a8848459e8fe4ab97dd942, type: 3}
   m_PrefabInstance: {fileID: 3808758093471263676}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &44518367907512484 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4546569315699962485, guid: d467229115a8848459e8fe4ab97dd942, type: 3}
+  m_PrefabInstance: {fileID: 3808758093471263676}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c25847cc035d58b4684414177af3ef3e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1001 &1565975565726000044
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5186,9 +5244,13 @@ PrefabInstance:
     - target: {fileID: 607753053061884833, guid: 95d22f3db12c0bb49b99c3f67aa46b27, type: 3}
       propertyPath: portail
       value: 
-      objectReference: {fileID: 1298998536}
+      objectReference: {fileID: 465805148}
     - target: {fileID: 607753053061884833, guid: 95d22f3db12c0bb49b99c3f67aa46b27, type: 3}
       propertyPath: delaiTeleport
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 607753053061884833, guid: 95d22f3db12c0bb49b99c3f67aa46b27, type: 3}
+      propertyPath: teleportAutomatique
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3904707894200299020, guid: 95d22f3db12c0bb49b99c3f67aa46b27, type: 3}
@@ -5199,6 +5261,14 @@ PrefabInstance:
       propertyPath: joueur
       value: 
       objectReference: {fileID: 44518367907512483}
+    - target: {fileID: 8317439543099567373, guid: 95d22f3db12c0bb49b99c3f67aa46b27, type: 3}
+      propertyPath: rayonZone
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 8317439543099567373, guid: 95d22f3db12c0bb49b99c3f67aa46b27, type: 3}
+      propertyPath: nombreEnnemis
+      value: 5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5255,6 +5325,30 @@ PrefabInstance:
     - target: {fileID: 4820367619060865677, guid: d467229115a8848459e8fe4ab97dd942, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 6300164320623679188, guid: d467229115a8848459e8fe4ab97dd942, type: 3}
+      propertyPath: hud
+      value: 
+      objectReference: {fileID: 1286825429}
+    - target: {fileID: 6300164320623679188, guid: d467229115a8848459e8fe4ab97dd942, type: 3}
+      propertyPath: combat
+      value: 
+      objectReference: {fileID: 44518367907512484}
+    - target: {fileID: 6300164320623679188, guid: d467229115a8848459e8fe4ab97dd942, type: 3}
+      propertyPath: rigCamera
+      value: 
+      objectReference: {fileID: 106099032}
+    - target: {fileID: 6300164320623679188, guid: d467229115a8848459e8fe4ab97dd942, type: 3}
+      propertyPath: cameraLook
+      value: 
+      objectReference: {fileID: 106099033}
+    - target: {fileID: 6300164320623679188, guid: d467229115a8848459e8fe4ab97dd942, type: 3}
+      propertyPath: toucheRamasser
+      value: 102
+      objectReference: {fileID: 0}
+    - target: {fileID: 7610775308423444658, guid: d467229115a8848459e8fe4ab97dd942, type: 3}
+      propertyPath: m_CollisionDetection
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

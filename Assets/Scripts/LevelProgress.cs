@@ -61,6 +61,7 @@ public class LevelProgress : MonoBehaviour
     {
         if (ennemi == null) return;
         total++;
+        Debug.Log("[LevelProgress] Ennemi enregistré. Total : " + total);
         ennemi.OnDied += QuandEnnemiMeurt;
         OnProgressChanged?.Invoke(tues, total);
     }
@@ -69,6 +70,7 @@ public class LevelProgress : MonoBehaviour
     {
         ennemi.OnDied -= QuandEnnemiMeurt;
         tues++;
+        Debug.Log("[LevelProgress] Ennemis tués : " + tues + "/" + total);
         OnProgressChanged?.Invoke(tues, total);
 
         if (termine || total == 0 || tues < total) return;
@@ -99,6 +101,7 @@ public class LevelProgress : MonoBehaviour
     private void Terminer()
     {
         termine = true;
+        Debug.Log("[LevelProgress] Niveau terminé : ouverture du portail.");
         OnObjectiveCompleted?.Invoke();
 
         if (portail == null)

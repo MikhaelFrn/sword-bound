@@ -28,11 +28,21 @@ public class HUDController : MonoBehaviour
 
     private void OnEnable()
     {
+        if (progression == null) progression = FindFirstObjectByType<LevelProgress>();
+        if (progression == null) return;
         progression.OnProgressChanged += Maj;
         Maj(progression.Tues, progression.Total);
     }
-    private void OnDisable() => progression.OnProgressChanged -= Maj;
-    private void Maj(int tues, int total) => compteurEnnemis.text = total - tues + " restants ";
+
+    private void OnDisable()
+    {
+        if (progression != null) progression.OnProgressChanged -= Maj;
+    }
+
+    private void Maj(int tues, int total)
+    {
+        if (compteurEnnemis != null) compteurEnnemis.text = (total - tues) + " restants";
+    }
 
     private void Update()
     {
